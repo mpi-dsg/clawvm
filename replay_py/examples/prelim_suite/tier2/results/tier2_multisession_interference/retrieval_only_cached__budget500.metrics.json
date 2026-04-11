@@ -1,0 +1,29 @@
+{
+  "workload_id": "tier2_multisession_interference",
+  "policy": "retrieval_only_cached",
+  "budget": 500,
+  "turns": 36,
+  "demands": 72,
+  "hits": 72,
+  "token_usage_total": 1080,
+  "tool_calls_total": 0,
+  "faults": {
+    "refetch_fault": 0,
+    "duplicate_tool_fault": 0,
+    "pinned_invariant_miss": 0,
+    "post_compaction_bootstrap_fault": 4,
+    "silent_recall_fault": 0,
+    "flush_miss_fault": 6
+  },
+  "writeback": {
+    "commit_events": 0,
+    "committed_dirty_pages": 0,
+    "miss_events": 6
+  },
+  "total_faults": 10,
+  "policy_controllable_faults": 10,
+  "thrash_index": 0.136986301369863,
+  "avg_tokens_per_turn": 30.0,
+  "hit_rate": 1.0,
+  "quality_proxy": 0.8611111111111112
+}

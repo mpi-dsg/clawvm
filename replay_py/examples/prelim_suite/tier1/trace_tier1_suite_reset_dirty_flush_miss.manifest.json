@@ -1,0 +1,7 @@
+{
+  "trace_id": "trace_tier1_suite_reset_dirty_flush_miss",
+  "scenario": "reset_dirty_flush_miss",
+  "event_count": 3,
+  "assertion_count": 1,
+  "generated_at": "2026-04-10T23:39:39.835920+00:00"
+}

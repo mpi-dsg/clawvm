@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-04-10T23:39:39.920435+00:00",
+  "default_budgets": [
+    120,
+    180,
+    240,
+    300,
+    380,
+    500
+  ],
+  "scenarios": [
+    {
+      "name": "interruption_heavy",
+      "workload_id": "tier2_interruption_heavy",
+      "path": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier2/workloads/tier2_interruption_heavy.workload.json",
+      "sessions": 1,
+      "turns_total": 24
+    },
+    {
+      "name": "evidence_heavy",
+      "workload_id": "tier2_evidence_heavy",
+      "path": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier2/workloads/tier2_evidence_heavy.workload.json",
+      "sessions": 1,
+      "turns_total": 30
+    },
+    {
+      "name": "lifecycle_torture",
+      "workload_id": "tier2_lifecycle_torture",
+      "path": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier2/workloads/tier2_lifecycle_torture.workload.json",
+      "sessions": 1,
+      "turns_total": 20
+    },
+    {
+      "name": "multisession_interference",
+      "workload_id": "tier2_multisession_interference",
+      "path": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier2/workloads/tier2_multisession_interference.workload.json",
+      "sessions": 2,
+      "turns_total": 36
+    }
+  ]
+}

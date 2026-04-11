@@ -1,0 +1,7 @@
+{
+  "trace_id": "trace_tier1_suite_evidence_churn_duplicate_tool",
+  "scenario": "evidence_churn_duplicate_tool",
+  "event_count": 3,
+  "assertion_count": 1,
+  "generated_at": "2026-04-10T23:39:39.836892+00:00"
+}

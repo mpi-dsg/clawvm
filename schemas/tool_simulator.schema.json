@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clawvm.dev/schemas/tool-simulator.schema.json",
+  "title": "ClawVM Tool Simulator Map",
+  "description": "Deterministic mapping from canonicalized tool signatures to replayed tool outcomes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "tools"],
+  "properties": {
+    "version": { "type": "string" },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["signature_hash", "name", "args_canonical_json", "result"],
+        "properties": {
+          "signature_hash": { "type": "string" },
+          "name": { "type": "string" },
+          "args_canonical_json": { "type": "string" },
+          "result": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status", "artifact_ref", "payload_json"],
+            "properties": {
+              "status": { "type": "string", "enum": ["ok", "error"] },
+              "artifact_ref": { "type": "string" },
+              "payload_json": { "type": "string" },
+              "error_code": { "type": "string" },
+              "latency_ms": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "workload_id": "tier2_interruption_heavy",
+  "policy": "compaction_hybrid",
+  "budget": 120,
+  "turns": 24,
+  "demands": 48,
+  "hits": 48,
+  "token_usage_total": 2406,
+  "tool_calls_total": 0,
+  "faults": {
+    "refetch_fault": 0,
+    "duplicate_tool_fault": 0,
+    "pinned_invariant_miss": 0,
+    "post_compaction_bootstrap_fault": 3,
+    "silent_recall_fault": 2,
+    "flush_miss_fault": 1
+  },
+  "writeback": {
+    "commit_events": 3,
+    "committed_dirty_pages": 6,
+    "miss_events": 1
+  },
+  "total_faults": 6,
+  "policy_controllable_faults": 4,
+  "thrash_index": 0.12244897959183673,
+  "avg_tokens_per_turn": 100.25,
+  "hit_rate": 1.0,
+  "quality_proxy": 0.875
+}

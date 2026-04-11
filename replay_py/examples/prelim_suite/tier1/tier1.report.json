@@ -1,0 +1,151 @@
+{
+  "generated_at": "2026-04-10T23:39:39.877553+00:00",
+  "total_cases": 6,
+  "passed_cases": 6,
+  "failed_cases": 0,
+  "all_passed": true,
+  "cases": [
+    {
+      "trace_id": "trace_tier1_suite_evidence_churn_duplicate_tool",
+      "events": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_evidence_churn_duplicate_tool.events.jsonl",
+      "assertions": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_evidence_churn_duplicate_tool.assertions.json",
+      "passed": true,
+      "checks": [
+        {
+          "path": "faults_heuristic.duplicate_tool_fault",
+          "op": ">=",
+          "expected": 1,
+          "actual": 1,
+          "passed": true,
+          "description": "duplicate tool executions must be detected"
+        }
+      ],
+      "summary": {
+        "total_faults": 1,
+        "thrash_index": 1.0,
+        "writeback_rejected_total": 0
+      }
+    },
+    {
+      "trace_id": "trace_tier1_suite_post_compaction_bootstrap",
+      "events": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_post_compaction_bootstrap.events.jsonl",
+      "assertions": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_post_compaction_bootstrap.assertions.json",
+      "passed": true,
+      "checks": [
+        {
+          "path": "faults_explicit.post_compaction_bootstrap_fault",
+          "op": ">=",
+          "expected": 1,
+          "actual": 1,
+          "passed": true,
+          "description": "post-compaction bootstrap faults must be observable"
+        },
+        {
+          "path": "total_faults",
+          "op": ">=",
+          "expected": 1,
+          "actual": 1,
+          "passed": true,
+          "description": "trace must contain at least one fault"
+        }
+      ],
+      "summary": {
+        "total_faults": 1,
+        "thrash_index": 1.0,
+        "writeback_rejected_total": 0
+      }
+    },
+    {
+      "trace_id": "trace_tier1_suite_reset_dirty_flush_miss",
+      "events": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_reset_dirty_flush_miss.events.jsonl",
+      "assertions": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_reset_dirty_flush_miss.assertions.json",
+      "passed": true,
+      "checks": [
+        {
+          "path": "faults_explicit.flush_miss_fault",
+          "op": ">=",
+          "expected": 1,
+          "actual": 1,
+          "passed": true,
+          "description": "flush miss must be explicit at reset boundary"
+        }
+      ],
+      "summary": {
+        "total_faults": 2,
+        "thrash_index": 1.0,
+        "writeback_rejected_total": 0
+      }
+    },
+    {
+      "trace_id": "trace_tier1_suite_silent_recall_visibility",
+      "events": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_silent_recall_visibility.events.jsonl",
+      "assertions": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_silent_recall_visibility.assertions.json",
+      "passed": true,
+      "checks": [
+        {
+          "path": "faults_explicit.silent_recall_fault",
+          "op": ">=",
+          "expected": 1,
+          "actual": 1,
+          "passed": true,
+          "description": "deny/error recall empties must be visible as silent recall faults"
+        }
+      ],
+      "summary": {
+        "total_faults": 1,
+        "thrash_index": 1.0,
+        "writeback_rejected_total": 0
+      }
+    },
+    {
+      "trace_id": "trace_tier1_suite_threshold_jump_race",
+      "events": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_threshold_jump_race.events.jsonl",
+      "assertions": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_threshold_jump_race.assertions.json",
+      "passed": true,
+      "checks": [
+        {
+          "path": "faults_explicit.flush_miss_fault",
+          "op": ">=",
+          "expected": 1,
+          "actual": 1,
+          "passed": true,
+          "description": "threshold jump should surface a flush miss in this regression trace"
+        }
+      ],
+      "summary": {
+        "total_faults": 2,
+        "thrash_index": 1.0,
+        "writeback_rejected_total": 0
+      }
+    },
+    {
+      "trace_id": "trace_tier1_suite_unsafe_persistence_rejection",
+      "events": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_unsafe_persistence_rejection.events.jsonl",
+      "assertions": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_unsafe_persistence_rejection.assertions.json",
+      "passed": true,
+      "checks": [
+        {
+          "path": "writeback_rejected_total",
+          "op": ">=",
+          "expected": 1,
+          "actual": 1,
+          "passed": true,
+          "description": "unsafe writeback attempts must be rejected"
+        },
+        {
+          "path": "writeback_rejected_by_reason.DESTRUCTIVE_OP",
+          "op": ">=",
+          "expected": 1,
+          "actual": 1,
+          "passed": true,
+          "description": "destructive operations must receive DESTRUCTIVE_OP reason code"
+        }
+      ],
+      "summary": {
+        "total_faults": 0,
+        "thrash_index": 0.0,
+        "writeback_rejected_total": 1
+      }
+    }
+  ]
+}

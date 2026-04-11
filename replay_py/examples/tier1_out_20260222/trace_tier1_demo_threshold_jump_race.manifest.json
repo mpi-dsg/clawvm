@@ -1,0 +1,7 @@
+{
+  "trace_id": "trace_tier1_demo_threshold_jump_race",
+  "scenario": "threshold_jump_race",
+  "event_count": 3,
+  "assertion_count": 1,
+  "generated_at": "2026-02-22T16:55:20.718117+00:00"
+}

@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-02-22T16:55:20.717165+00:00",
+  "trace_prefix": "trace_tier1_demo",
+  "scenarios": [
+    {
+      "name": "post_compaction_bootstrap",
+      "trace_id": "trace_tier1_demo_post_compaction_bootstrap",
+      "events": "examples/tier1_out_20260222/trace_tier1_demo_post_compaction_bootstrap.events.jsonl",
+      "assertions": "examples/tier1_out_20260222/trace_tier1_demo_post_compaction_bootstrap.assertions.json",
+      "manifest": "examples/tier1_out_20260222/trace_tier1_demo_post_compaction_bootstrap.manifest.json"
+    },
+    {
+      "name": "reset_dirty_flush_miss",
+      "trace_id": "trace_tier1_demo_reset_dirty_flush_miss",
+      "events": "examples/tier1_out_20260222/trace_tier1_demo_reset_dirty_flush_miss.events.jsonl",
+      "assertions": "examples/tier1_out_20260222/trace_tier1_demo_reset_dirty_flush_miss.assertions.json",
+      "manifest": "examples/tier1_out_20260222/trace_tier1_demo_reset_dirty_flush_miss.manifest.json"
+    },
+    {
+      "name": "threshold_jump_race",
+      "trace_id": "trace_tier1_demo_threshold_jump_race",
+      "events": "examples/tier1_out_20260222/trace_tier1_demo_threshold_jump_race.events.jsonl",
+      "assertions": "examples/tier1_out_20260222/trace_tier1_demo_threshold_jump_race.assertions.json",
+      "manifest": "examples/tier1_out_20260222/trace_tier1_demo_threshold_jump_race.manifest.json"
+    },
+    {
+      "name": "silent_recall_visibility",
+      "trace_id": "trace_tier1_demo_silent_recall_visibility",
+      "events": "examples/tier1_out_20260222/trace_tier1_demo_silent_recall_visibility.events.jsonl",
+      "assertions": "examples/tier1_out_20260222/trace_tier1_demo_silent_recall_visibility.assertions.json",
+      "manifest": "examples/tier1_out_20260222/trace_tier1_demo_silent_recall_visibility.manifest.json"
+    },
+    {
+      "name": "unsafe_persistence_rejection",
+      "trace_id": "trace_tier1_demo_unsafe_persistence_rejection",
+      "events": "examples/tier1_out_20260222/trace_tier1_demo_unsafe_persistence_rejection.events.jsonl",
+      "assertions": "examples/tier1_out_20260222/trace_tier1_demo_unsafe_persistence_rejection.assertions.json",
+      "manifest": "examples/tier1_out_20260222/trace_tier1_demo_unsafe_persistence_rejection.manifest.json"
+    },
+    {
+      "name": "evidence_churn_duplicate_tool",
+      "trace_id": "trace_tier1_demo_evidence_churn_duplicate_tool",
+      "events": "examples/tier1_out_20260222/trace_tier1_demo_evidence_churn_duplicate_tool.events.jsonl",
+      "assertions": "examples/tier1_out_20260222/trace_tier1_demo_evidence_churn_duplicate_tool.assertions.json",
+      "manifest": "examples/tier1_out_20260222/trace_tier1_demo_evidence_churn_duplicate_tool.manifest.json"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "trace_id": "trace_tier1_demo_silent_recall_visibility",
+  "checks": [
+    {
+      "path": "faults_explicit.silent_recall_fault",
+      "op": ">=",
+      "value": 1,
+      "description": "deny/error recall empties must be visible as silent recall faults"
+    }
+  ]
+}

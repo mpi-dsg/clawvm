@@ -1,0 +1,7 @@
+{
+  "trace_id": "trace_tier1_suite_silent_recall_visibility",
+  "scenario": "silent_recall_visibility",
+  "event_count": 1,
+  "assertion_count": 1,
+  "generated_at": "2026-04-10T23:39:39.836460+00:00"
+}

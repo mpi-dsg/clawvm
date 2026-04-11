@@ -1,0 +1,11 @@
+{
+  "trace_id": "trace_tier1_demo_reset_dirty_flush_miss",
+  "checks": [
+    {
+      "path": "faults_explicit.flush_miss_fault",
+      "op": ">=",
+      "value": 1,
+      "description": "flush miss must be explicit at reset boundary"
+    }
+  ]
+}

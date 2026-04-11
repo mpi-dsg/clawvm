@@ -1,0 +1,29 @@
+{
+  "event_count": 2,
+  "session_count": 1,
+  "before_model_call_count": 0,
+  "faults_explicit": {
+    "refetch_fault": 0,
+    "duplicate_tool_fault": 0,
+    "pinned_invariant_miss": 0,
+    "post_compaction_bootstrap_fault": 0,
+    "silent_recall_fault": 0,
+    "flush_miss_fault": 0
+  },
+  "faults_heuristic": {
+    "duplicate_tool_fault": 0,
+    "flush_miss_fault": 0
+  },
+  "writeback_rejected_total": 1,
+  "writeback_rejected_by_reason": {
+    "DESTRUCTIVE_OP": 1
+  },
+  "total_faults": 0,
+  "hits_proxy": 0,
+  "thrash_index": 0.0,
+  "notes": [
+    "Heuristic duplicate-tool faults are repeated equivalent tool signatures without cache hits.",
+    "Heuristic flush-miss faults are lifecycle boundaries with dirty pages and no observed commit.",
+    "Proxy hit count is conservative and intended for deterministic trend comparison."
+  ]
+}

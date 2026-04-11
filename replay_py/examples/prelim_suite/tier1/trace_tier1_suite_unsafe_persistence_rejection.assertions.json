@@ -1,0 +1,17 @@
+{
+  "trace_id": "trace_tier1_suite_unsafe_persistence_rejection",
+  "checks": [
+    {
+      "path": "writeback_rejected_total",
+      "op": ">=",
+      "value": 1,
+      "description": "unsafe writeback attempts must be rejected"
+    },
+    {
+      "path": "writeback_rejected_by_reason.DESTRUCTIVE_OP",
+      "op": ">=",
+      "value": 1,
+      "description": "destructive operations must receive DESTRUCTIVE_OP reason code"
+    }
+  ]
+}

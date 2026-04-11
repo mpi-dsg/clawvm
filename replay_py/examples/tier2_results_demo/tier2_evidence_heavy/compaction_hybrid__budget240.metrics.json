@@ -1,0 +1,28 @@
+{
+  "workload_id": "tier2_evidence_heavy",
+  "policy": "compaction_hybrid",
+  "budget": 240,
+  "turns": 30,
+  "demands": 90,
+  "hits": 90,
+  "token_usage_total": 5960,
+  "tool_calls_total": 0,
+  "faults": {
+    "refetch_fault": 0,
+    "duplicate_tool_fault": 0,
+    "pinned_invariant_miss": 0,
+    "post_compaction_bootstrap_fault": 3,
+    "silent_recall_fault": 0,
+    "flush_miss_fault": 0
+  },
+  "writeback": {
+    "commit_events": 7,
+    "committed_dirty_pages": 7,
+    "miss_events": 0
+  },
+  "total_faults": 3,
+  "thrash_index": 0.03296703296703297,
+  "avg_tokens_per_turn": 198.66666666666666,
+  "hit_rate": 1.0,
+  "quality_proxy": 0.9666666666666667
+}

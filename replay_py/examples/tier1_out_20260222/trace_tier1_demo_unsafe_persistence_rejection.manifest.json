@@ -1,0 +1,7 @@
+{
+  "trace_id": "trace_tier1_demo_unsafe_persistence_rejection",
+  "scenario": "unsafe_persistence_rejection",
+  "event_count": 2,
+  "assertion_count": 2,
+  "generated_at": "2026-02-22T16:55:20.718616+00:00"
+}

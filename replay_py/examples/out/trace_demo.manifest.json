@@ -1,0 +1,16 @@
+{
+  "trace_id": "trace_demo_20260222",
+  "source_root": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/openclaw_sample",
+  "source_jsonl_files": [
+    "/Users/kane/Programming/MPI/clawvm/replay_py/examples/openclaw_sample/sess_demo.jsonl"
+  ],
+  "source_sessions_files": [
+    "/Users/kane/Programming/MPI/clawvm/replay_py/examples/openclaw_sample/sessions.json"
+  ],
+  "event_count": 4,
+  "session_count": 1,
+  "session_metadata_count": 1,
+  "sessions_parse_errors": 0,
+  "skipped_lines": 0,
+  "created_at": "2026-04-10T23:39:40.135988+00:00"
+}

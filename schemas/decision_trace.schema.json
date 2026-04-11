@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clawvm.dev/schemas/decision-trace.schema.json",
+  "title": "ClawVM DecisionTrace",
+  "description": "Per-turn and lifecycle event trace for deterministic replay and fault accounting.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "trace_id",
+    "session_id",
+    "event_id",
+    "event_type",
+    "ts",
+    "turn_index"
+  ],
+  "properties": {
+    "trace_id": { "type": "string", "minLength": 1 },
+    "session_id": { "type": "string", "minLength": 1 },
+    "event_id": { "type": "string", "minLength": 1 },
+    "turn_index": { "type": "integer", "minimum": 0 },
+    "ts": { "type": "string", "format": "date-time" },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "before_model_call",
+        "after_model_call",
+        "after_tool_call",
+        "recall_attempt",
+        "evict_or_downgrade",
+        "writeback_staged",
+        "writeback_validated",
+        "writeback_rejected",
+        "writeback_committed",
+        "pre_compaction_flush",
+        "compaction_finalize",
+        "before_reset",
+        "session_start",
+        "session_end",
+        "fault"
+      ]
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "context_window_tokens": { "type": "integer", "minimum": 1 },
+        "output_budget_tokens": { "type": "integer", "minimum": 0 },
+        "fixed_overhead_tokens": { "type": "integer", "minimum": 0 },
+        "reserve_floor_tokens": { "type": "integer", "minimum": 0 },
+        "available_budget_tokens": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "selection": {
+      "type": "object",
+      "properties": {
+        "budget": { "type": "integer", "minimum": 0 },
+        "tokens_used": { "type": "integer", "minimum": 0 },
+        "selected": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["full", "compressed", "structured", "pointer", "none"]
+          }
+        },
+        "demands": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "page_id": { "type": "string" },
+              "required_repr": { "type": "string" }
+            }
+          }
+        },
+        "unmet_required": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "args_canonical_json": { "type": "string" },
+        "signature_hash": { "type": "string" },
+        "artifact_ref": { "type": "string" },
+        "latency_ms": { "type": "integer", "minimum": 0 },
+        "cache_hit": { "type": "boolean" },
+        "is_duplicate": { "type": "boolean" }
+      }
+    },
+    "recall": {
+      "type": "object",
+      "properties": {
+        "backend": { "type": "string" },
+        "query": { "type": "string" },
+        "outcome": {
+          "type": "string",
+          "enum": ["match", "no_match", "denied", "backend_error"]
+        },
+        "reason_code": { "type": "string" },
+        "results_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "writeback": {
+      "type": "object",
+      "properties": {
+        "entry_id": { "type": "string" },
+        "field_name": { "type": "string" },
+        "op": { "type": "string", "enum": ["append", "merge", "set_with_version"] },
+        "scope": { "type": "string" },
+        "evidence_ref": { "type": "string" },
+        "status": { "type": "string", "enum": ["staged", "validated", "rejected", "committed"] },
+        "reason_code": {
+          "type": "string",
+          "enum": [
+            "SCHEMA_MISMATCH",
+            "SCOPE_DENIED",
+            "PROVENANCE_MISSING",
+            "DESTRUCTIVE_OP",
+            "POLICY_DENIED"
+          ]
+        }
+      }
+    },
+    "fault": {
+      "type": "object",
+      "properties": {
+        "fault_type": {
+          "type": "string",
+          "enum": [
+            "refetch_fault",
+            "duplicate_tool_fault",
+            "pinned_invariant_miss",
+            "post_compaction_bootstrap_fault",
+            "silent_recall_fault",
+            "flush_miss_fault"
+          ]
+        },
+        "page_id": { "type": "string" },
+        "detail": { "type": "string" }
+      }
+    },
+    "details": {
+      "type": "object",
+      "description": "Additional lifecycle event metadata."
+    }
+  }
+}

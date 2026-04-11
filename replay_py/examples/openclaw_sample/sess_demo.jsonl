@@ -1,0 +1,4 @@
+{"sessionId":"sess_demo","eventType":"before_model_call","timestamp":"2026-02-22T10:00:01Z","turnIndex":0}
+{"sessionId":"sess_demo","eventType":"tool_result","timestamp":"2026-02-22T10:00:02Z","turnIndex":0,"tool":{"name":"web_search","args":{"q":"clawvm"},"latency_ms":30,"cache_hit":false},"artifactRef":"artifact://search/1"}
+{"sessionId":"sess_demo","eventType":"compaction_finalize","timestamp":"2026-02-22T10:00:03Z","turnIndex":1}
+{"sessionId":"sess_demo","eventType":"before_reset","timestamp":"2026-02-22T10:00:04Z","turnIndex":2}

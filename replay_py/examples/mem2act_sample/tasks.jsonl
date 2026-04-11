@@ -1,0 +1,2 @@
+{"task_id":"m1","history":[{"role":"user","content":"Book me a table at 7pm."}],"expected_tool_call":{"name":"book_restaurant","args":{"time":"19:00","party_size":2}}}
+{"task_id":"m2","messages":[{"role":"user","content":"Find my latest invoice."}],"expected_tool":{"name":"search_invoices","arguments":{"latest":true}}}

@@ -1,0 +1,7 @@
+{
+  "trace_id": "trace_tier1_demo_reset_dirty_flush_miss",
+  "scenario": "reset_dirty_flush_miss",
+  "event_count": 3,
+  "assertion_count": 1,
+  "generated_at": "2026-02-22T16:55:20.717886+00:00"
+}

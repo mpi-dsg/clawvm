@@ -1,0 +1,11 @@
+{
+  "trace_id": "trace_tier1_suite_evidence_churn_duplicate_tool",
+  "checks": [
+    {
+      "path": "faults_heuristic.duplicate_tool_fault",
+      "op": ">=",
+      "value": 1,
+      "description": "duplicate tool executions must be detected"
+    }
+  ]
+}

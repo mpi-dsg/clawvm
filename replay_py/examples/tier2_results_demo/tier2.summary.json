@@ -1,0 +1,1007 @@
+{
+  "policies": [
+    "retrieval_only",
+    "compaction_hybrid",
+    "clawvm",
+    "oracle_h3"
+  ],
+  "budgets": [
+    180,
+    240
+  ],
+  "result_count": 32,
+  "rows": [
+    {
+      "workload_id": "tier2_evidence_heavy",
+      "policy": "retrieval_only",
+      "budget": 180,
+      "turns": 30,
+      "demands": 90,
+      "hits": 90,
+      "token_usage_total": 1140,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 7,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 7
+      },
+      "writeback": {
+        "commit_events": 0,
+        "committed_dirty_pages": 0,
+        "miss_events": 7
+      },
+      "total_faults": 14,
+      "thrash_index": 0.15384615384615385,
+      "avg_tokens_per_turn": 38.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.8444444444444444,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 14,
+      "oracle_gap_thrash": 0.15384615384615385
+    },
+    {
+      "workload_id": "tier2_evidence_heavy",
+      "policy": "compaction_hybrid",
+      "budget": 180,
+      "turns": 30,
+      "demands": 90,
+      "hits": 90,
+      "token_usage_total": 4426,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 7,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 0
+      },
+      "writeback": {
+        "commit_events": 7,
+        "committed_dirty_pages": 7,
+        "miss_events": 0
+      },
+      "total_faults": 7,
+      "thrash_index": 0.07692307692307693,
+      "avg_tokens_per_turn": 147.53333333333333,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.9222222222222223,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 7,
+      "oracle_gap_thrash": 0.07692307692307693
+    },
+    {
+      "workload_id": "tier2_evidence_heavy",
+      "policy": "clawvm",
+      "budget": 180,
+      "turns": 30,
+      "demands": 90,
+      "hits": 90,
+      "token_usage_total": 5100,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 0
+      },
+      "writeback": {
+        "commit_events": 7,
+        "committed_dirty_pages": 7,
+        "miss_events": 0
+      },
+      "total_faults": 0,
+      "thrash_index": 0.0,
+      "avg_tokens_per_turn": 170.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 1.0,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 0,
+      "oracle_gap_thrash": 0.0
+    },
+    {
+      "workload_id": "tier2_evidence_heavy",
+      "policy": "oracle_h3",
+      "budget": 180,
+      "turns": 30,
+      "demands": 90,
+      "hits": 90,
+      "token_usage_total": 5100,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 0
+      },
+      "writeback": {
+        "commit_events": 7,
+        "committed_dirty_pages": 7,
+        "miss_events": 0
+      },
+      "total_faults": 0,
+      "thrash_index": 0.0,
+      "avg_tokens_per_turn": 170.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 1.0,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 0,
+      "oracle_gap_thrash": 0.0
+    },
+    {
+      "workload_id": "tier2_evidence_heavy",
+      "policy": "retrieval_only",
+      "budget": 240,
+      "turns": 30,
+      "demands": 90,
+      "hits": 90,
+      "token_usage_total": 1140,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 7,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 7
+      },
+      "writeback": {
+        "commit_events": 0,
+        "committed_dirty_pages": 0,
+        "miss_events": 7
+      },
+      "total_faults": 14,
+      "thrash_index": 0.15384615384615385,
+      "avg_tokens_per_turn": 38.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.8444444444444444,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 14,
+      "oracle_gap_thrash": 0.15384615384615385
+    },
+    {
+      "workload_id": "tier2_evidence_heavy",
+      "policy": "compaction_hybrid",
+      "budget": 240,
+      "turns": 30,
+      "demands": 90,
+      "hits": 90,
+      "token_usage_total": 5960,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 3,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 0
+      },
+      "writeback": {
+        "commit_events": 7,
+        "committed_dirty_pages": 7,
+        "miss_events": 0
+      },
+      "total_faults": 3,
+      "thrash_index": 0.03296703296703297,
+      "avg_tokens_per_turn": 198.66666666666666,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.9666666666666667,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 3,
+      "oracle_gap_thrash": 0.03296703296703297
+    },
+    {
+      "workload_id": "tier2_evidence_heavy",
+      "policy": "clawvm",
+      "budget": 240,
+      "turns": 30,
+      "demands": 90,
+      "hits": 90,
+      "token_usage_total": 6900,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 0
+      },
+      "writeback": {
+        "commit_events": 7,
+        "committed_dirty_pages": 7,
+        "miss_events": 0
+      },
+      "total_faults": 0,
+      "thrash_index": 0.0,
+      "avg_tokens_per_turn": 230.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 1.0,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 0,
+      "oracle_gap_thrash": 0.0
+    },
+    {
+      "workload_id": "tier2_evidence_heavy",
+      "policy": "oracle_h3",
+      "budget": 240,
+      "turns": 30,
+      "demands": 90,
+      "hits": 90,
+      "token_usage_total": 7160,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 0
+      },
+      "writeback": {
+        "commit_events": 7,
+        "committed_dirty_pages": 7,
+        "miss_events": 0
+      },
+      "total_faults": 0,
+      "thrash_index": 0.0,
+      "avg_tokens_per_turn": 238.66666666666666,
+      "hit_rate": 1.0,
+      "quality_proxy": 1.0,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 0,
+      "oracle_gap_thrash": 0.0
+    },
+    {
+      "workload_id": "tier2_interruption_heavy",
+      "policy": "retrieval_only",
+      "budget": 180,
+      "turns": 24,
+      "demands": 48,
+      "hits": 48,
+      "token_usage_total": 768,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 3,
+        "silent_recall_fault": 2,
+        "flush_miss_fault": 4
+      },
+      "writeback": {
+        "commit_events": 0,
+        "committed_dirty_pages": 0,
+        "miss_events": 4
+      },
+      "total_faults": 9,
+      "thrash_index": 0.1836734693877551,
+      "avg_tokens_per_turn": 32.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.8125,
+      "oracle_faults": 2,
+      "oracle_gap_faults": 7,
+      "oracle_gap_thrash": 0.14285714285714288
+    },
+    {
+      "workload_id": "tier2_interruption_heavy",
+      "policy": "compaction_hybrid",
+      "budget": 180,
+      "turns": 24,
+      "demands": 48,
+      "hits": 48,
+      "token_usage_total": 3638,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 2,
+        "flush_miss_fault": 1
+      },
+      "writeback": {
+        "commit_events": 3,
+        "committed_dirty_pages": 6,
+        "miss_events": 1
+      },
+      "total_faults": 3,
+      "thrash_index": 0.061224489795918366,
+      "avg_tokens_per_turn": 151.58333333333334,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.9375,
+      "oracle_faults": 2,
+      "oracle_gap_faults": 1,
+      "oracle_gap_thrash": 0.020408163265306124
+    },
+    {
+      "workload_id": "tier2_interruption_heavy",
+      "policy": "clawvm",
+      "budget": 180,
+      "turns": 24,
+      "demands": 48,
+      "hits": 48,
+      "token_usage_total": 4272,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 2,
+        "flush_miss_fault": 0
+      },
+      "writeback": {
+        "commit_events": 4,
+        "committed_dirty_pages": 8,
+        "miss_events": 0
+      },
+      "total_faults": 2,
+      "thrash_index": 0.04081632653061224,
+      "avg_tokens_per_turn": 178.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.9583333333333334,
+      "oracle_faults": 2,
+      "oracle_gap_faults": 0,
+      "oracle_gap_thrash": 0.0
+    },
+    {
+      "workload_id": "tier2_interruption_heavy",
+      "policy": "oracle_h3",
+      "budget": 180,
+      "turns": 24,
+      "demands": 48,
+      "hits": 48,
+      "token_usage_total": 4272,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 2,
+        "flush_miss_fault": 0
+      },
+      "writeback": {
+        "commit_events": 4,
+        "committed_dirty_pages": 8,
+        "miss_events": 0
+      },
+      "total_faults": 2,
+      "thrash_index": 0.04081632653061224,
+      "avg_tokens_per_turn": 178.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.9583333333333334,
+      "oracle_faults": 2,
+      "oracle_gap_faults": 0,
+      "oracle_gap_thrash": 0.0
+    },
+    {
+      "workload_id": "tier2_interruption_heavy",
+      "policy": "retrieval_only",
+      "budget": 240,
+      "turns": 24,
+      "demands": 48,
+      "hits": 48,
+      "token_usage_total": 768,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 3,
+        "silent_recall_fault": 2,
+        "flush_miss_fault": 4
+      },
+      "writeback": {
+        "commit_events": 0,
+        "committed_dirty_pages": 0,
+        "miss_events": 4
+      },
+      "total_faults": 9,
+      "thrash_index": 0.1836734693877551,
+      "avg_tokens_per_turn": 32.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.8125,
+      "oracle_faults": 2,
+      "oracle_gap_faults": 7,
+      "oracle_gap_thrash": 0.14285714285714288
+    },
+    {
+      "workload_id": "tier2_interruption_heavy",
+      "policy": "compaction_hybrid",
+      "budget": 240,
+      "turns": 24,
+      "demands": 48,
+      "hits": 48,
+      "token_usage_total": 4848,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 2,
+        "flush_miss_fault": 1
+      },
+      "writeback": {
+        "commit_events": 3,
+        "committed_dirty_pages": 6,
+        "miss_events": 1
+      },
+      "total_faults": 3,
+      "thrash_index": 0.061224489795918366,
+      "avg_tokens_per_turn": 202.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.9375,
+      "oracle_faults": 2,
+      "oracle_gap_faults": 1,
+      "oracle_gap_thrash": 0.020408163265306124
+    },
+    {
+      "workload_id": "tier2_interruption_heavy",
+      "policy": "clawvm",
+      "budget": 240,
+      "turns": 24,
+      "demands": 48,
+      "hits": 48,
+      "token_usage_total": 5732,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 2,
+        "flush_miss_fault": 0
+      },
+      "writeback": {
+        "commit_events": 4,
+        "committed_dirty_pages": 8,
+        "miss_events": 0
+      },
+      "total_faults": 2,
+      "thrash_index": 0.04081632653061224,
+      "avg_tokens_per_turn": 238.83333333333334,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.9583333333333334,
+      "oracle_faults": 2,
+      "oracle_gap_faults": 0,
+      "oracle_gap_thrash": 0.0
+    },
+    {
+      "workload_id": "tier2_interruption_heavy",
+      "policy": "oracle_h3",
+      "budget": 240,
+      "turns": 24,
+      "demands": 48,
+      "hits": 48,
+      "token_usage_total": 5752,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 2,
+        "flush_miss_fault": 0
+      },
+      "writeback": {
+        "commit_events": 4,
+        "committed_dirty_pages": 8,
+        "miss_events": 0
+      },
+      "total_faults": 2,
+      "thrash_index": 0.04081632653061224,
+      "avg_tokens_per_turn": 239.66666666666666,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.9583333333333334,
+      "oracle_faults": 2,
+      "oracle_gap_faults": 0,
+      "oracle_gap_thrash": 0.0
+    },
+    {
+      "workload_id": "tier2_lifecycle_torture",
+      "policy": "retrieval_only",
+      "budget": 180,
+      "turns": 20,
+      "demands": 40,
+      "hits": 40,
+      "token_usage_total": 680,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 6,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 8
+      },
+      "writeback": {
+        "commit_events": 0,
+        "committed_dirty_pages": 0,
+        "miss_events": 8
+      },
+      "total_faults": 14,
+      "thrash_index": 0.34146341463414637,
+      "avg_tokens_per_turn": 34.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.65,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 14,
+      "oracle_gap_thrash": 0.34146341463414637
+    },
+    {
+      "workload_id": "tier2_lifecycle_torture",
+      "policy": "compaction_hybrid",
+      "budget": 180,
+      "turns": 20,
+      "demands": 40,
+      "hits": 40,
+      "token_usage_total": 2648,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 2
+      },
+      "writeback": {
+        "commit_events": 6,
+        "committed_dirty_pages": 12,
+        "miss_events": 2
+      },
+      "total_faults": 2,
+      "thrash_index": 0.04878048780487805,
+      "avg_tokens_per_turn": 132.4,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.95,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 2,
+      "oracle_gap_thrash": 0.04878048780487805
+    },
+    {
+      "workload_id": "tier2_lifecycle_torture",
+      "policy": "clawvm",
+      "budget": 180,
+      "turns": 20,
+      "demands": 40,
+      "hits": 40,
+      "token_usage_total": 3080,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 0
+      },
+      "writeback": {
+        "commit_events": 8,
+        "committed_dirty_pages": 16,
+        "miss_events": 0
+      },
+      "total_faults": 0,
+      "thrash_index": 0.0,
+      "avg_tokens_per_turn": 154.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 1.0,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 0,
+      "oracle_gap_thrash": 0.0
+    },
+    {
+      "workload_id": "tier2_lifecycle_torture",
+      "policy": "oracle_h3",
+      "budget": 180,
+      "turns": 20,
+      "demands": 40,
+      "hits": 40,
+      "token_usage_total": 3208,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 0
+      },
+      "writeback": {
+        "commit_events": 8,
+        "committed_dirty_pages": 16,
+        "miss_events": 0
+      },
+      "total_faults": 0,
+      "thrash_index": 0.0,
+      "avg_tokens_per_turn": 160.4,
+      "hit_rate": 1.0,
+      "quality_proxy": 1.0,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 0,
+      "oracle_gap_thrash": 0.0
+    },
+    {
+      "workload_id": "tier2_lifecycle_torture",
+      "policy": "retrieval_only",
+      "budget": 240,
+      "turns": 20,
+      "demands": 40,
+      "hits": 40,
+      "token_usage_total": 680,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 6,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 8
+      },
+      "writeback": {
+        "commit_events": 0,
+        "committed_dirty_pages": 0,
+        "miss_events": 8
+      },
+      "total_faults": 14,
+      "thrash_index": 0.34146341463414637,
+      "avg_tokens_per_turn": 34.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.65,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 14,
+      "oracle_gap_thrash": 0.34146341463414637
+    },
+    {
+      "workload_id": "tier2_lifecycle_torture",
+      "policy": "compaction_hybrid",
+      "budget": 240,
+      "turns": 20,
+      "demands": 40,
+      "hits": 40,
+      "token_usage_total": 3680,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 2
+      },
+      "writeback": {
+        "commit_events": 6,
+        "committed_dirty_pages": 12,
+        "miss_events": 2
+      },
+      "total_faults": 2,
+      "thrash_index": 0.04878048780487805,
+      "avg_tokens_per_turn": 184.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.95,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 2,
+      "oracle_gap_thrash": 0.04878048780487805
+    },
+    {
+      "workload_id": "tier2_lifecycle_torture",
+      "policy": "clawvm",
+      "budget": 240,
+      "turns": 20,
+      "demands": 40,
+      "hits": 40,
+      "token_usage_total": 4280,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 0
+      },
+      "writeback": {
+        "commit_events": 8,
+        "committed_dirty_pages": 16,
+        "miss_events": 0
+      },
+      "total_faults": 0,
+      "thrash_index": 0.0,
+      "avg_tokens_per_turn": 214.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 1.0,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 0,
+      "oracle_gap_thrash": 0.0
+    },
+    {
+      "workload_id": "tier2_lifecycle_torture",
+      "policy": "oracle_h3",
+      "budget": 240,
+      "turns": 20,
+      "demands": 40,
+      "hits": 40,
+      "token_usage_total": 4280,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 0
+      },
+      "writeback": {
+        "commit_events": 8,
+        "committed_dirty_pages": 16,
+        "miss_events": 0
+      },
+      "total_faults": 0,
+      "thrash_index": 0.0,
+      "avg_tokens_per_turn": 214.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 1.0,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 0,
+      "oracle_gap_thrash": 0.0
+    },
+    {
+      "workload_id": "tier2_multisession_interference",
+      "policy": "retrieval_only",
+      "budget": 180,
+      "turns": 36,
+      "demands": 72,
+      "hits": 72,
+      "token_usage_total": 1080,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 4,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 6
+      },
+      "writeback": {
+        "commit_events": 0,
+        "committed_dirty_pages": 0,
+        "miss_events": 6
+      },
+      "total_faults": 10,
+      "thrash_index": 0.136986301369863,
+      "avg_tokens_per_turn": 30.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.8611111111111112,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 10,
+      "oracle_gap_thrash": 0.136986301369863
+    },
+    {
+      "workload_id": "tier2_multisession_interference",
+      "policy": "compaction_hybrid",
+      "budget": 180,
+      "turns": 36,
+      "demands": 72,
+      "hits": 72,
+      "token_usage_total": 2308,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 4,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 2
+      },
+      "writeback": {
+        "commit_events": 4,
+        "committed_dirty_pages": 4,
+        "miss_events": 2
+      },
+      "total_faults": 6,
+      "thrash_index": 0.0821917808219178,
+      "avg_tokens_per_turn": 64.11111111111111,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.9166666666666666,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 6,
+      "oracle_gap_thrash": 0.0821917808219178
+    },
+    {
+      "workload_id": "tier2_multisession_interference",
+      "policy": "clawvm",
+      "budget": 180,
+      "turns": 36,
+      "demands": 72,
+      "hits": 72,
+      "token_usage_total": 3024,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 0
+      },
+      "writeback": {
+        "commit_events": 6,
+        "committed_dirty_pages": 6,
+        "miss_events": 0
+      },
+      "total_faults": 0,
+      "thrash_index": 0.0,
+      "avg_tokens_per_turn": 84.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 1.0,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 0,
+      "oracle_gap_thrash": 0.0
+    },
+    {
+      "workload_id": "tier2_multisession_interference",
+      "policy": "oracle_h3",
+      "budget": 180,
+      "turns": 36,
+      "demands": 72,
+      "hits": 72,
+      "token_usage_total": 3024,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 0
+      },
+      "writeback": {
+        "commit_events": 6,
+        "committed_dirty_pages": 6,
+        "miss_events": 0
+      },
+      "total_faults": 0,
+      "thrash_index": 0.0,
+      "avg_tokens_per_turn": 84.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 1.0,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 0,
+      "oracle_gap_thrash": 0.0
+    },
+    {
+      "workload_id": "tier2_multisession_interference",
+      "policy": "retrieval_only",
+      "budget": 240,
+      "turns": 36,
+      "demands": 72,
+      "hits": 72,
+      "token_usage_total": 1080,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 4,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 6
+      },
+      "writeback": {
+        "commit_events": 0,
+        "committed_dirty_pages": 0,
+        "miss_events": 6
+      },
+      "total_faults": 10,
+      "thrash_index": 0.136986301369863,
+      "avg_tokens_per_turn": 30.0,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.8611111111111112,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 10,
+      "oracle_gap_thrash": 0.136986301369863
+    },
+    {
+      "workload_id": "tier2_multisession_interference",
+      "policy": "compaction_hybrid",
+      "budget": 240,
+      "turns": 36,
+      "demands": 72,
+      "hits": 72,
+      "token_usage_total": 3320,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 4,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 2
+      },
+      "writeback": {
+        "commit_events": 4,
+        "committed_dirty_pages": 4,
+        "miss_events": 2
+      },
+      "total_faults": 6,
+      "thrash_index": 0.0821917808219178,
+      "avg_tokens_per_turn": 92.22222222222223,
+      "hit_rate": 1.0,
+      "quality_proxy": 0.9166666666666666,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 6,
+      "oracle_gap_thrash": 0.0821917808219178
+    },
+    {
+      "workload_id": "tier2_multisession_interference",
+      "policy": "clawvm",
+      "budget": 240,
+      "turns": 36,
+      "demands": 72,
+      "hits": 72,
+      "token_usage_total": 3978,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 0
+      },
+      "writeback": {
+        "commit_events": 6,
+        "committed_dirty_pages": 6,
+        "miss_events": 0
+      },
+      "total_faults": 0,
+      "thrash_index": 0.0,
+      "avg_tokens_per_turn": 110.5,
+      "hit_rate": 1.0,
+      "quality_proxy": 1.0,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 0,
+      "oracle_gap_thrash": 0.0
+    },
+    {
+      "workload_id": "tier2_multisession_interference",
+      "policy": "oracle_h3",
+      "budget": 240,
+      "turns": 36,
+      "demands": 72,
+      "hits": 72,
+      "token_usage_total": 3964,
+      "tool_calls_total": 0,
+      "faults": {
+        "refetch_fault": 0,
+        "duplicate_tool_fault": 0,
+        "pinned_invariant_miss": 0,
+        "post_compaction_bootstrap_fault": 0,
+        "silent_recall_fault": 0,
+        "flush_miss_fault": 0
+      },
+      "writeback": {
+        "commit_events": 6,
+        "committed_dirty_pages": 6,
+        "miss_events": 0
+      },
+      "total_faults": 0,
+      "thrash_index": 0.0,
+      "avg_tokens_per_turn": 110.11111111111111,
+      "hit_rate": 1.0,
+      "quality_proxy": 1.0,
+      "oracle_faults": 0,
+      "oracle_gap_faults": 0,
+      "oracle_gap_thrash": 0.0
+    }
+  ]
+}

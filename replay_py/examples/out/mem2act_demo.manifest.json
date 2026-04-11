@@ -1,0 +1,12 @@
+{
+  "trace_id": "mem2act_demo",
+  "source": "replay_py/examples/mem2act_sample/tasks.jsonl",
+  "task_count": 2,
+  "event_count": 4,
+  "created_at": "2026-04-10T23:39:40.253686+00:00",
+  "notes": [
+    "Adapter generates skeleton replay traces from Mem2ActBench tasks.",
+    "Expected tool calls are emitted when benchmark fields are present.",
+    "Unknown benchmark schema fields are preserved in raw task payload."
+  ]
+}

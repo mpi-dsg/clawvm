@@ -1,0 +1,131 @@
+{
+  "source_csv": "replay_py/examples/prelim_suite/tier2/results/tier2.summary.csv",
+  "target_policy": "clawvm",
+  "baselines": [
+    "compaction_hybrid",
+    "retrieval_only",
+    "retrieval_only_cached"
+  ],
+  "summary": {
+    "policy_controllable_faults": {
+      "target_policy": "clawvm",
+      "target_avg": 0.0,
+      "comparisons": [
+        {
+          "baseline": "compaction_hybrid",
+          "baseline_avg": 2.7083333333333335,
+          "target_avg": 0.0,
+          "reduction_pct": 100.0
+        },
+        {
+          "baseline": "retrieval_only",
+          "baseline_avg": 68.25,
+          "target_avg": 0.0,
+          "reduction_pct": 100.0
+        },
+        {
+          "baseline": "retrieval_only_cached",
+          "baseline_avg": 11.25,
+          "target_avg": 0.0,
+          "reduction_pct": 100.0
+        }
+      ]
+    },
+    "total_faults": {
+      "target_policy": "clawvm",
+      "target_avg": 0.5,
+      "comparisons": [
+        {
+          "baseline": "compaction_hybrid",
+          "baseline_avg": 3.2083333333333335,
+          "target_avg": 0.5,
+          "reduction_pct": 84.41558441558442
+        },
+        {
+          "baseline": "retrieval_only",
+          "baseline_avg": 68.75,
+          "target_avg": 0.5,
+          "reduction_pct": 99.27272727272727
+        },
+        {
+          "baseline": "retrieval_only_cached",
+          "baseline_avg": 11.75,
+          "target_avg": 0.5,
+          "reduction_pct": 95.74468085106383
+        }
+      ]
+    },
+    "fault_duplicate_tool": {
+      "target_policy": "clawvm",
+      "target_avg": 0.0,
+      "comparisons": [
+        {
+          "baseline": "compaction_hybrid",
+          "baseline_avg": 0.0,
+          "target_avg": 0.0,
+          "reduction_pct": 0.0
+        },
+        {
+          "baseline": "retrieval_only",
+          "baseline_avg": 27.0,
+          "target_avg": 0.0,
+          "reduction_pct": 100.0
+        },
+        {
+          "baseline": "retrieval_only_cached",
+          "baseline_avg": 0.0,
+          "target_avg": 0.0,
+          "reduction_pct": 0.0
+        }
+      ]
+    },
+    "fault_flush_miss": {
+      "target_policy": "clawvm",
+      "target_avg": 0.0,
+      "comparisons": [
+        {
+          "baseline": "compaction_hybrid",
+          "baseline_avg": 1.25,
+          "target_avg": 0.0,
+          "reduction_pct": 100.0
+        },
+        {
+          "baseline": "retrieval_only",
+          "baseline_avg": 6.25,
+          "target_avg": 0.0,
+          "reduction_pct": 100.0
+        },
+        {
+          "baseline": "retrieval_only_cached",
+          "baseline_avg": 6.25,
+          "target_avg": 0.0,
+          "reduction_pct": 100.0
+        }
+      ]
+    },
+    "thrash_index": {
+      "target_policy": "clawvm",
+      "target_avg": 0.01020408163265306,
+      "comparisons": [
+        {
+          "baseline": "compaction_hybrid",
+          "baseline_avg": 0.054583558217036345,
+          "target_avg": 0.01020408163265306,
+          "reduction_pct": 81.3055763201084
+        },
+        {
+          "baseline": "retrieval_only",
+          "baseline_avg": 2.1946509452016927,
+          "target_avg": 0.01020408163265306,
+          "reduction_pct": 99.53504762773493
+        },
+        {
+          "baseline": "retrieval_only_cached",
+          "baseline_avg": 0.20399233480947945,
+          "target_avg": 0.01020408163265306,
+          "reduction_pct": 94.9978112451219
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "trace_id": "trace_tier1_demo_post_compaction_bootstrap",
+  "checks": [
+    {
+      "path": "faults_explicit.post_compaction_bootstrap_fault",
+      "op": ">=",
+      "value": 1,
+      "description": "post-compaction bootstrap faults must be observable"
+    },
+    {
+      "path": "total_faults",
+      "op": ">=",
+      "value": 1,
+      "description": "trace must contain at least one fault"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "ClawVM: Harness-Managed Virtual Memory for Stateful Tool-Using LLM Agents"
+authors:
+  - family-names: Rafique
+    given-names: Mofasshara
+  - family-names: Bindschaedler
+    given-names: Laurent
+    orcid: "https://orcid.org/0000-0001-6432-5765"
+    affiliation: "Max Planck Institute for Software Systems"
+license: MIT
+repository-code: "https://github.com/mpi-dsg/clawvm"
+url: "https://doi.org/10.1145/3805621.3807648"
+doi: "10.1145/3805621.3807648"
+date-released: "2026-04-27"
+conference:
+  name: "Sixth European Workshop on Machine Learning and Systems (EuroMLSys '26)"
+  location: "Edinburgh, Scotland Uk"
+  date-start: "2026-04-27"
+  date-end: "2026-04-30"
+keywords:
+  - stateful-agents
+  - context-management
+  - virtual-memory
+  - agent-harness
+  - openclaw

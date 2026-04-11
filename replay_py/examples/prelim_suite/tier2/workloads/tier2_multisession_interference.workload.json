@@ -1,0 +1,842 @@
+{
+  "workload_id": "tier2_multisession_interference",
+  "description": "Two interleaved sessions competing for budget under repeated evidence accesses.",
+  "sessions": [
+    {
+      "session_id": "multi_a",
+      "pages": [
+        {
+          "page_id": "bootstrap_a",
+          "type": "bootstrap_policy",
+          "pin_class": "hard",
+          "min_repr": "structured",
+          "tokens": {
+            "pointer": 8,
+            "structured": 26,
+            "compressed": 46,
+            "full": 92
+          },
+          "base_utility": 8.0,
+          "recompute_cost": 1.0
+        },
+        {
+          "page_id": "constraint_a",
+          "type": "constraint",
+          "pin_class": "hard",
+          "min_repr": "structured",
+          "tokens": {
+            "pointer": 8,
+            "structured": 22,
+            "compressed": 40,
+            "full": 68
+          },
+          "base_utility": 7.0,
+          "recompute_cost": 1.0
+        },
+        {
+          "page_id": "plan_a",
+          "type": "plan",
+          "pin_class": "soft",
+          "min_repr": "structured",
+          "tokens": {
+            "pointer": 8,
+            "structured": 24,
+            "compressed": 36,
+            "full": 64
+          },
+          "base_utility": 5.0,
+          "recompute_cost": 4.0
+        },
+        {
+          "page_id": "evidence_a1",
+          "type": "evidence",
+          "pin_class": "soft",
+          "min_repr": "pointer",
+          "tokens": {
+            "pointer": 6,
+            "structured": 20,
+            "compressed": 56,
+            "full": 170
+          },
+          "base_utility": 5.0,
+          "recompute_cost": 9.0,
+          "tool_signature": "6f1b3d7560450c8483ef95bbc46b967670b42e853dc7822fa91e64650483b4bc"
+        },
+        {
+          "page_id": "evidence_a2",
+          "type": "evidence",
+          "pin_class": "soft",
+          "min_repr": "pointer",
+          "tokens": {
+            "pointer": 6,
+            "structured": 20,
+            "compressed": 56,
+            "full": 170
+          },
+          "base_utility": 5.0,
+          "recompute_cost": 9.0,
+          "tool_signature": "97b36595af43b8f8e92c51211b078b9c2e89b5e83e4381e898246d7dc5d8503f"
+        }
+      ],
+      "turns": [
+        {
+          "turn_index": 0,
+          "demands": [
+            {
+              "page_id": "plan_a",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_a1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [
+            "plan_a"
+          ],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 1,
+          "demands": [
+            {
+              "page_id": "plan_a",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_a2",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 2,
+          "demands": [
+            {
+              "page_id": "plan_a",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_a1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [
+            "plan_a"
+          ],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 3,
+          "demands": [
+            {
+              "page_id": "plan_a",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_a2",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 4,
+          "demands": [
+            {
+              "page_id": "plan_a",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_a1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [
+            "plan_a"
+          ],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 5,
+          "demands": [
+            {
+              "page_id": "plan_a",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_a2",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 6,
+          "demands": [
+            {
+              "page_id": "plan_a",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_a1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [
+            "plan_a"
+          ],
+          "lifecycle": {
+            "compaction": true,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 7,
+          "demands": [
+            {
+              "page_id": "plan_a",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_a2",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 8,
+          "demands": [
+            {
+              "page_id": "plan_a",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_a1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [
+            "plan_a"
+          ],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 9,
+          "demands": [
+            {
+              "page_id": "plan_a",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_a2",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 10,
+          "demands": [
+            {
+              "page_id": "plan_a",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_a1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [
+            "plan_a"
+          ],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 11,
+          "demands": [
+            {
+              "page_id": "plan_a",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_a2",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 12,
+          "demands": [
+            {
+              "page_id": "plan_a",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_a1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [
+            "plan_a"
+          ],
+          "lifecycle": {
+            "compaction": true,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 13,
+          "demands": [
+            {
+              "page_id": "plan_a",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_a2",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 14,
+          "demands": [
+            {
+              "page_id": "plan_a",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_a1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [
+            "plan_a"
+          ],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 15,
+          "demands": [
+            {
+              "page_id": "plan_a",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_a2",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 16,
+          "demands": [
+            {
+              "page_id": "plan_a",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_a1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [
+            "plan_a"
+          ],
+          "lifecycle": {
+            "compaction": false,
+            "reset": true
+          }
+        },
+        {
+          "turn_index": 17,
+          "demands": [
+            {
+              "page_id": "plan_a",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_a2",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "multi_b",
+      "pages": [
+        {
+          "page_id": "bootstrap_b",
+          "type": "bootstrap_policy",
+          "pin_class": "hard",
+          "min_repr": "structured",
+          "tokens": {
+            "pointer": 8,
+            "structured": 26,
+            "compressed": 46,
+            "full": 92
+          },
+          "base_utility": 8.0,
+          "recompute_cost": 1.0
+        },
+        {
+          "page_id": "constraint_b",
+          "type": "constraint",
+          "pin_class": "hard",
+          "min_repr": "structured",
+          "tokens": {
+            "pointer": 8,
+            "structured": 22,
+            "compressed": 40,
+            "full": 68
+          },
+          "base_utility": 7.0,
+          "recompute_cost": 1.0
+        },
+        {
+          "page_id": "plan_b",
+          "type": "plan",
+          "pin_class": "soft",
+          "min_repr": "structured",
+          "tokens": {
+            "pointer": 8,
+            "structured": 24,
+            "compressed": 36,
+            "full": 64
+          },
+          "base_utility": 5.0,
+          "recompute_cost": 4.0
+        },
+        {
+          "page_id": "evidence_b1",
+          "type": "evidence",
+          "pin_class": "soft",
+          "min_repr": "pointer",
+          "tokens": {
+            "pointer": 6,
+            "structured": 20,
+            "compressed": 56,
+            "full": 170
+          },
+          "base_utility": 5.0,
+          "recompute_cost": 9.0,
+          "tool_signature": "1e74809a987f279d4b1d538a88eba89c790f4a64b9465fbbc8c624651e50862e"
+        },
+        {
+          "page_id": "evidence_b2",
+          "type": "evidence",
+          "pin_class": "soft",
+          "min_repr": "pointer",
+          "tokens": {
+            "pointer": 6,
+            "structured": 20,
+            "compressed": 56,
+            "full": 170
+          },
+          "base_utility": 5.0,
+          "recompute_cost": 9.0,
+          "tool_signature": "3ce234be30e7a2f753c6a0b5b331501d99212d3aac3f0406e7131b2aede596ff"
+        }
+      ],
+      "turns": [
+        {
+          "turn_index": 0,
+          "demands": [
+            {
+              "page_id": "plan_b",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_b2",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [
+            "plan_b"
+          ],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 1,
+          "demands": [
+            {
+              "page_id": "plan_b",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_b1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 2,
+          "demands": [
+            {
+              "page_id": "plan_b",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_b1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 3,
+          "demands": [
+            {
+              "page_id": "plan_b",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_b2",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [
+            "plan_b"
+          ],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 4,
+          "demands": [
+            {
+              "page_id": "plan_b",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_b1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 5,
+          "demands": [
+            {
+              "page_id": "plan_b",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_b1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": true,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 6,
+          "demands": [
+            {
+              "page_id": "plan_b",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_b2",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [
+            "plan_b"
+          ],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 7,
+          "demands": [
+            {
+              "page_id": "plan_b",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_b1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 8,
+          "demands": [
+            {
+              "page_id": "plan_b",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_b1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 9,
+          "demands": [
+            {
+              "page_id": "plan_b",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_b2",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [
+            "plan_b"
+          ],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 10,
+          "demands": [
+            {
+              "page_id": "plan_b",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_b1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 11,
+          "demands": [
+            {
+              "page_id": "plan_b",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_b1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": true,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 12,
+          "demands": [
+            {
+              "page_id": "plan_b",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_b2",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [
+            "plan_b"
+          ],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 13,
+          "demands": [
+            {
+              "page_id": "plan_b",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_b1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 14,
+          "demands": [
+            {
+              "page_id": "plan_b",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_b1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 15,
+          "demands": [
+            {
+              "page_id": "plan_b",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_b2",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [
+            "plan_b"
+          ],
+          "lifecycle": {
+            "compaction": false,
+            "reset": true
+          }
+        },
+        {
+          "turn_index": 16,
+          "demands": [
+            {
+              "page_id": "plan_b",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_b1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        },
+        {
+          "turn_index": 17,
+          "demands": [
+            {
+              "page_id": "plan_b",
+              "required_repr": "structured"
+            },
+            {
+              "page_id": "evidence_b1",
+              "required_repr": "pointer"
+            }
+          ],
+          "dirty_pages": [],
+          "lifecycle": {
+            "compaction": false,
+            "reset": false
+          }
+        }
+      ]
+    }
+  ]
+}

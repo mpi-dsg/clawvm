@@ -1,0 +1,73 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 __HOOK_PATH__/clawvm_hook.py",
+            "timeout": 5,
+            "statusMessage": "[ClawVM] Initializing..."
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 __HOOK_PATH__/clawvm_hook.py",
+            "timeout": 10,
+            "statusMessage": "[ClawVM] Flushing dirty pages..."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 __HOOK_PATH__/clawvm_hook.py",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 __HOOK_PATH__/clawvm_hook.py",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 __HOOK_PATH__/clawvm_hook.py",
+            "timeout": 5,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 __HOOK_PATH__/clawvm_hook.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

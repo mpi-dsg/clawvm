@@ -1,0 +1,7 @@
+{
+  "trace_id": "trace_tier1_demo_post_compaction_bootstrap",
+  "scenario": "post_compaction_bootstrap",
+  "event_count": 3,
+  "assertion_count": 2,
+  "generated_at": "2026-02-22T16:55:20.717640+00:00"
+}

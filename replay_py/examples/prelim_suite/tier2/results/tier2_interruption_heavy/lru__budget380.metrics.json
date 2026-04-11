@@ -1,0 +1,29 @@
+{
+  "workload_id": "tier2_interruption_heavy",
+  "policy": "lru",
+  "budget": 380,
+  "turns": 24,
+  "demands": 48,
+  "hits": 48,
+  "token_usage_total": 8590,
+  "tool_calls_total": 0,
+  "faults": {
+    "refetch_fault": 0,
+    "duplicate_tool_fault": 0,
+    "pinned_invariant_miss": 0,
+    "post_compaction_bootstrap_fault": 0,
+    "silent_recall_fault": 2,
+    "flush_miss_fault": 0
+  },
+  "writeback": {
+    "commit_events": 4,
+    "committed_dirty_pages": 8,
+    "miss_events": 0
+  },
+  "total_faults": 2,
+  "policy_controllable_faults": 0,
+  "thrash_index": 0.04081632653061224,
+  "avg_tokens_per_turn": 357.9166666666667,
+  "hit_rate": 1.0,
+  "quality_proxy": 0.9583333333333334
+}

@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-02-22T17:28:18.641386+00:00",
+  "default_budgets": [
+    180,
+    240,
+    300,
+    380
+  ],
+  "scenarios": [
+    {
+      "name": "interruption_heavy",
+      "workload_id": "tier2_interruption_heavy",
+      "path": "examples/tier2_workloads_demo/tier2_interruption_heavy.workload.json",
+      "sessions": 1,
+      "turns_total": 24
+    },
+    {
+      "name": "evidence_heavy",
+      "workload_id": "tier2_evidence_heavy",
+      "path": "examples/tier2_workloads_demo/tier2_evidence_heavy.workload.json",
+      "sessions": 1,
+      "turns_total": 30
+    },
+    {
+      "name": "lifecycle_torture",
+      "workload_id": "tier2_lifecycle_torture",
+      "path": "examples/tier2_workloads_demo/tier2_lifecycle_torture.workload.json",
+      "sessions": 1,
+      "turns_total": 20
+    },
+    {
+      "name": "multisession_interference",
+      "workload_id": "tier2_multisession_interference",
+      "path": "examples/tier2_workloads_demo/tier2_multisession_interference.workload.json",
+      "sessions": 2,
+      "turns_total": 36
+    }
+  ]
+}
