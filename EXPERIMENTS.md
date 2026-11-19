@@ -1,7 +1,7 @@
 # ClawVM Artifact Experiments Guide
 
 This document is the primary execution guide for the ClawVM replay-first artifact.
-It is written so a new student can run preliminary experiments without prior project context.
+It is written so a new user can run the experiments without prior project context.
 For full technical detail and subsystem documentation, see `docs/INDEX.md`.
 
 ## 1. Goals of This Artifact
@@ -33,11 +33,11 @@ cd replay_py
 
 ## 3. Quickstart (15 minutes)
 
-Run the full preliminary suite:
+Run the full evaluation suite:
 
 ```bash
-python3 run_preliminary_suite.py \
-  --out-root ./runs/prelim_$(date +%Y%m%d_%H%M%S) \
+python3 run_evaluation_suite.py \
+  --out-root ./runs/suite_$(date +%Y%m%d_%H%M%S) \
   --budgets 180,240 \
   --policies retrieval_only,retrieval_only_cached,compaction_hybrid,lru,clawvm,oracle_h3
 ```
@@ -50,7 +50,7 @@ Expected terminal summary:
 
 Primary output files:
 
-- `.../preliminary.report.md`
+- `.../evaluation.report.md`
 - `.../suite.manifest.json`
 - `.../tier1/tier1.report.json`
 - `.../tier2/results/tier2.summary.{json,csv,md}`
@@ -265,11 +265,11 @@ python3 run_replay.py \
   --out ./runs/mem2act/trace_mem2act_001.metrics.json
 ```
 
-## 8. One-Command Preliminary Suite (Recommended)
+## 8. One-Command Evaluation Suite (Recommended)
 
 ```bash
-python3 run_preliminary_suite.py \
-  --out-root ./runs/prelim_suite \
+python3 run_evaluation_suite.py \
+  --out-root ./runs/evaluation_suite \
   --budgets 180,240,300 \
   --policies retrieval_only,retrieval_only_cached,compaction_hybrid,lru,clawvm,oracle_h3
 ```
@@ -277,18 +277,18 @@ python3 run_preliminary_suite.py \
 Add per-turn logs:
 
 ```bash
-python3 run_preliminary_suite.py \
-  --out-root ./runs/prelim_suite_verbose \
+python3 run_evaluation_suite.py \
+  --out-root ./runs/evaluation_suite_verbose \
   --write-run-logs
 ```
 
 Expected outputs:
 
-- `./runs/prelim_suite/preliminary.report.md`
-- `./runs/prelim_suite/suite.manifest.json`
-- `./runs/prelim_suite/tier1/*`
-- `./runs/prelim_suite/tier2/workloads/*`
-- `./runs/prelim_suite/tier2/results/*`
+- `./runs/evaluation_suite/evaluation.report.md`
+- `./runs/evaluation_suite/suite.manifest.json`
+- `./runs/evaluation_suite/tier1/*`
+- `./runs/evaluation_suite/tier2/workloads/*`
+- `./runs/evaluation_suite/tier2/results/*`
 
 ## 9. Reproducibility Checks
 
@@ -332,7 +332,7 @@ All of the following should hold before reporting broader numbers:
 2. Unsafe writeback rejection reason codes visible.
 3. Post-compaction bootstrap and reset flush misses observable where injected.
 
-### 10.2 Tier-2 preliminary evidence
+### 10.2 Tier-2 evidence
 
 In `tier2.summary.csv`:
 
@@ -356,9 +356,9 @@ From CSV and summary JSON:
 
 ```bash
 python3 summarize_for_paper.py \
-  --csv ./runs/prelim_suite/tier2/results/tier2.summary.csv \
-  --out-json ./runs/prelim_suite/tier2/results/paper.summary.json \
-  --out-md ./runs/prelim_suite/tier2/results/paper.summary.md
+  --csv ./runs/evaluation_suite/tier2/results/tier2.summary.csv \
+  --out-json ./runs/evaluation_suite/tier2/results/paper.summary.json \
+  --out-md ./runs/evaluation_suite/tier2/results/paper.summary.md
 ```
 
 This script computes average reductions of `clawvm` against selected baselines for:
@@ -397,27 +397,7 @@ Fix:
 1. This is expected in current synthetic assumptions.
 2. If needed, adjust policy assumptions in `clawvm_replay/tier2.py`.
 
-## 12. Student Handoff Plan (3-Day Sprint)
-
-### Day 1
-
-1. Run preliminary suite and verify all outputs.
-2. Validate Tier-1 pass gate.
-3. Reproduce Tier-2 summary CSV and Markdown.
-
-### Day 2
-
-1. Sweep larger budget grid (example `140,180,220,260,300,380,460`).
-2. Export figures from CSV.
-3. Perform policy ablations (drop one policy at a time).
-
-### Day 3
-
-1. Add benchmark-derived traces (Mem2Act adapter).
-2. If available, ingest real OpenClaw traces.
-3. Assemble paper table drafts with reproducibility notes.
-
-## 13. Source Pointers
+## 12. Source Pointers
 
 Core code lives under:
 
@@ -433,4 +413,4 @@ CLI entrypoints:
 - `replay_py/run_tier1.py`
 - `replay_py/generate_tier2.py`
 - `replay_py/run_tier2.py`
-- `replay_py/run_preliminary_suite.py`
+- `replay_py/run_evaluation_suite.py`

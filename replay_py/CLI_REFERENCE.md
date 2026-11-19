@@ -125,12 +125,12 @@ Defaults:
 - Budgets: from module defaults.
 - Policies: all defined policies.
 
-## run_preliminary_suite.py
+## run_evaluation_suite.py
 
-Purpose: run full preliminary suite (Tier-1 + Tier-2).
+Purpose: run full evaluation suite (Tier-1 + Tier-2).
 
 ```bash
-python3 run_preliminary_suite.py \
+python3 run_evaluation_suite.py \
   --out-root <dir> \
   [--budgets 180,240,300] \
   [--policies retrieval_only,retrieval_only_cached,compaction_hybrid,clawvm,oracle_h3] \
@@ -155,7 +155,7 @@ python3 summarize_for_paper.py \
 Purpose: reduce command friction for repeated runs.
 
 ```bash
-make prelim OUT=./runs/prelim_make BUDGETS=180,240 POLICIES=retrieval_only,retrieval_only_cached,compaction_hybrid,clawvm,oracle_h3
+make suite OUT=./runs/suite_make BUDGETS=180,240 POLICIES=retrieval_only,retrieval_only_cached,compaction_hybrid,clawvm,oracle_h3
 make tier1 OUT=./runs/tier1_make
 make tier2 OUT=./runs/tier2_make
 make discover

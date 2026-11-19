@@ -52,4 +52,4 @@ This document describes how to safely modify and extend the artifact.
    - `docs/POLICIES.md`
    - `docs/METRICS.md`
 2. If CLI changes, update `replay_py/CLI_REFERENCE.md`.
-3. If workflow changes, update `EXPERIMENTS.md` and `STUDENT_RUNBOOK.md`.
+3. If workflow changes, update `EXPERIMENTS.md`.

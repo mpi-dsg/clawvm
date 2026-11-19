@@ -2,7 +2,7 @@
 
 ## 1. Do we need real OpenClaw traces to use the artifact?
 
-No for implementation and preliminary evaluation.
+No for implementation and replay evaluation.
 Yes for external realism claims tied to deployed traces.
 
 ## 2. Why are there two retrieval-only baselines?
@@ -52,7 +52,7 @@ Only external benchmark downloads (if any) require internet.
 3. Regenerate and rerun sweeps.
 4. Document stress intent in `docs/WORKLOADS.md`.
 
-## 10. What is the minimum output bundle to share with another student?
+## 10. What is the minimum output bundle to share a run?
 
 1. Output run directory.
 2. Command log.

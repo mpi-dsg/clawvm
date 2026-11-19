@@ -1,12 +1,12 @@
 PYTHON ?= python3
-OUT ?= ./runs/prelim_make
+OUT ?= ./runs/suite_make
 BUDGETS ?= 180,240
 POLICIES ?= retrieval_only,retrieval_only_cached,compaction_hybrid,clawvm,oracle_h3
 
-.PHONY: prelim tier1 tier2 discover ingest replay mem2act
+.PHONY: suite tier1 tier2 discover ingest replay mem2act
 
-prelim:
-	$(PYTHON) run_preliminary_suite.py --out-root $(OUT) --budgets $(BUDGETS) --policies $(POLICIES)
+suite:
+	$(PYTHON) run_evaluation_suite.py --out-root $(OUT) --budgets $(BUDGETS) --policies $(POLICIES)
 
 tier1:
 	$(PYTHON) generate_tier1.py --out-dir $(OUT)/tier1 --trace-prefix trace_tier1_make

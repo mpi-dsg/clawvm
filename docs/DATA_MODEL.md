@@ -145,12 +145,12 @@ Global summary:
 ## 8. Suite Outputs
 
 Produced by:
-- `run_preliminary_suite.py`
+- `run_evaluation_suite.py`
 
 Files:
 
 - `suite.manifest.json`
-- `preliminary.report.md`
+- `evaluation.report.md`
 - subdirectories for Tier-1 and Tier-2 outputs
 
 ## 9. Paper Summary Outputs

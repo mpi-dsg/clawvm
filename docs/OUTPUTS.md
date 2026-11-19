@@ -72,12 +72,12 @@ Global summaries:
 ## 5. Suite Output Tree
 
 Produced by:
-- `run_preliminary_suite.py`
+- `run_evaluation_suite.py`
 
 Files:
 
 - `suite.manifest.json`
-- `preliminary.report.md`
+- `evaluation.report.md`
 - nested Tier-1 and Tier-2 trees under output root
 
 ## 6. Paper Summary Outputs

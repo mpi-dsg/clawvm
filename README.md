@@ -20,15 +20,15 @@ This repository contains the evaluation artifact: a deterministic replay engine,
 
 ## Quick Start
 
-Run the full preliminary evaluation suite:
+Run the full evaluation suite:
 
 ```bash
-python3 replay_py/run_preliminary_suite.py --out-root /tmp/clawvm-prelim
+python3 replay_py/run_evaluation_suite.py --out-root /tmp/clawvm-suite
 ```
 
 This runs Tier-1 lifecycle gates and Tier-2 policy sweeps, producing:
 
-- `preliminary.report.md` — human-readable summary
+- `evaluation.report.md` — human-readable summary
 - `suite.manifest.json` — machine-readable manifest
 - `tier1/tier1.report.json` — lifecycle gate results (6 scenarios, pass/fail)
 - `tier2/results/tier2.summary.{json,csv,md}` — policy comparison tables (faults, thrash index, oracle gap)
@@ -53,7 +53,6 @@ EXPERIMENTS.md      Primary execution guide
 - [Experiments guide](EXPERIMENTS.md) — complete walkthrough for running evaluations
 - [Documentation index](docs/INDEX.md) — architecture, data model, policies, metrics, glossary
 - [CLI reference](replay_py/CLI_REFERENCE.md) — all CLI flags and usage patterns
-- [Student runbook](replay_py/STUDENT_RUNBOOK.md) — operational quick handoff
 
 ## License
 

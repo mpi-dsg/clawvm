@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Run the full preliminary evaluation suite (Tier-1 gates + Tier-2 policy sweeps)."""
+"""Run the full evaluation suite (Tier-1 gates + Tier-2 policy sweeps)."""
 import argparse
 import datetime as dt
 import json
@@ -61,7 +61,7 @@ def _render_report(
             d["oracle_gap_count"] += 1
 
     lines = []
-    lines.append("# ClawVM Preliminary Experiment Report")
+    lines.append("# ClawVM Experiment Report")
     lines.append("")
     lines.append(f"Generated: {generated_at}")
     lines.append(f"Output root: {out_root}")
@@ -117,7 +117,7 @@ def _render_report(
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run full preliminary ClawVM artifact suite (Tier-1 + Tier-2).")
+    parser = argparse.ArgumentParser(description="Run full ClawVM artifact suite (Tier-1 + Tier-2).")
     parser.add_argument("--out-root", required=True, help="Output root directory for suite results.")
     parser.add_argument(
         "--budgets",
@@ -203,7 +203,7 @@ def main() -> int:
 
     tier1_report_path = tier1_dir / "tier1.report.json"
     tier2_summary_path = tier2_results_dir / "tier2.summary.json"
-    suite_report_path = out_root / "preliminary.report.md"
+    suite_report_path = out_root / "evaluation.report.md"
     suite_manifest_path = out_root / "suite.manifest.json"
 
     generated_at = dt.datetime.now(dt.timezone.utc).isoformat()

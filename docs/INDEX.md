@@ -5,7 +5,6 @@ This index is the canonical entrypoint for all ClawVM documentation.
 ## Start Here
 
 - `../EXPERIMENTS.md`: complete execution guide.
-- `../replay_py/STUDENT_RUNBOOK.md`: operational quick handoff.
 - `../replay_py/CLI_REFERENCE.md`: all CLI flags and usage patterns.
 
 ## System and Design
@@ -27,14 +26,13 @@ This index is the canonical entrypoint for all ClawVM documentation.
 - `WORKLOADS.md`: workload definitions and stress intent.
 - `POLICIES.md`: baseline semantics, policy knobs, and oracle behavior.
 - `METRICS.md`: exact metric definitions and interpretation guidance.
-- `ASSUMPTIONS.md`: explicit modeling assumptions and disclosure rules.
+- `ASSUMPTIONS.md`: modeling assumptions.
 
 ## Reproducibility and Operations
 
 - `REPRODUCIBILITY.md`: deterministic guarantees and verification protocol.
 - `TROUBLESHOOTING.md`: failure modes and fixes.
-- `FAQ.md`: short answers to common evaluator/reviewer questions.
-- `RELEASE_CHECKLIST.md`: pre-share checklist for students/authors.
+- `FAQ.md`: short answers to common questions.
 
 ## Contributing
 
@@ -49,4 +47,3 @@ This index is the canonical entrypoint for all ClawVM documentation.
 5. `METRICS.md`
 6. `REPRODUCIBILITY.md`
 7. `PAPER_MAPPING.md`
-8. `RELEASE_CHECKLIST.md`

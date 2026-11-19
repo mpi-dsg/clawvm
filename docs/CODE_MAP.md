@@ -121,7 +121,7 @@ Purpose:
 Purpose:
 - Run policy x budget matrix and emit summaries.
 
-### `replay_py/run_preliminary_suite.py`
+### `replay_py/run_evaluation_suite.py`
 
 Purpose:
 - One-command orchestrator for Tier-1 and Tier-2.
@@ -359,5 +359,4 @@ Purpose:
 
 - `EXPERIMENTS.md`
 - `replay_py/CLI_REFERENCE.md`
-- `replay_py/STUDENT_RUNBOOK.md`
 - `docs/*`

@@ -61,19 +61,19 @@ python3 generate_tier2.py --out-dir /tmp/tier2_workloads
 python3 run_tier2.py --workloads-dir /tmp/tier2_workloads --out-dir /tmp/tier2_results
 ```
 
-- Run full preliminary suite:
+- Run full evaluation suite:
 
 ```bash
-python3 run_preliminary_suite.py --out-root /tmp/prelim_suite
+python3 run_evaluation_suite.py --out-root /tmp/evaluation_suite
 ```
 
 - Compute paper-ready percentage reductions from Tier-2 CSV:
 
 ```bash
 python3 summarize_for_paper.py \
-  --csv /tmp/prelim_suite/tier2/results/tier2.summary.csv \
-  --out-json /tmp/prelim_suite/tier2/results/paper.summary.json \
-  --out-md /tmp/prelim_suite/tier2/results/paper.summary.md
+  --csv /tmp/evaluation_suite/tier2/results/tier2.summary.csv \
+  --out-json /tmp/evaluation_suite/tier2/results/paper.summary.json \
+  --out-md /tmp/evaluation_suite/tier2/results/paper.summary.md
 ```
 
 ## Notes
@@ -93,7 +93,6 @@ python3 summarize_for_paper.py \
 - Full docs index: `../docs/INDEX.md`
 - Top-level execution guide: `../EXPERIMENTS.md`
 - CLI reference: `./CLI_REFERENCE.md`
-- Student runbook: `./STUDENT_RUNBOOK.md`
 - Architecture: `../docs/ARCHITECTURE.md`
 - Data model: `../docs/DATA_MODEL.md`
 - Pipelines: `../docs/PIPELINES.md`

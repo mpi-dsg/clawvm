@@ -1,7 +1,7 @@
-# ClawVM Preliminary Experiment Report
+# ClawVM Experiment Report
 
 Generated: 2026-04-10T23:39:40.088562+00:00
-Output root: /Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite
+Output root: ./examples/evaluation_suite
 
 ## Tier-1 Gate Summary
 
@@ -23,10 +23,10 @@ Output root: /Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite
 
 ## Key Output Files
 
-- Tier-1 report: `/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/tier1.report.json`
-- Tier-2 summary JSON: `/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier2/results/tier2.summary.json`
-- Tier-2 summary CSV: `/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier2/results/tier2.summary.csv`
-- Tier-2 summary Markdown: `/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier2/results/tier2.summary.md`
+- Tier-1 report: `./examples/evaluation_suite/tier1/tier1.report.json`
+- Tier-2 summary JSON: `./examples/evaluation_suite/tier2/results/tier2.summary.json`
+- Tier-2 summary CSV: `./examples/evaluation_suite/tier2/results/tier2.summary.csv`
+- Tier-2 summary Markdown: `./examples/evaluation_suite/tier2/results/tier2.summary.md`
 
 ## Recommended Next Runs
 

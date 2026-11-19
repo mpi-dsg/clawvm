@@ -43,7 +43,7 @@ Runs Tier-1 and Tier-2 end-to-end and emits aggregate reports.
 - `replay_py/generate_tier2.py`
 - `replay_py/run_tier2.py`
 - `replay_py/mem2act_adapter.py`
-- `replay_py/run_preliminary_suite.py`
+- `replay_py/run_evaluation_suite.py`
 - `replay_py/summarize_for_paper.py`
 
 ## Control Flow A: Real Trace Replay
@@ -66,11 +66,11 @@ Runs Tier-1 and Tier-2 end-to-end and emits aggregate reports.
 3. Export summaries (`.json`, `.csv`, `.md`).
 4. Optionally derive paper tables (`summarize_for_paper.py`).
 
-## Control Flow D: One-Command Preliminary Suite
+## Control Flow D: One-Command Evaluation Suite
 
 1. Run Tier-1 generate + gate.
 2. Run Tier-2 generate + sweep.
-3. Emit `preliminary.report.md` and `suite.manifest.json`.
+3. Emit `evaluation.report.md` and `suite.manifest.json`.
 
 ## Determinism Strategy
 

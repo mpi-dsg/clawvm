@@ -7,8 +7,8 @@
   "cases": [
     {
       "trace_id": "trace_tier1_suite_evidence_churn_duplicate_tool",
-      "events": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_evidence_churn_duplicate_tool.events.jsonl",
-      "assertions": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_evidence_churn_duplicate_tool.assertions.json",
+      "events": "./examples/evaluation_suite/tier1/trace_tier1_suite_evidence_churn_duplicate_tool.events.jsonl",
+      "assertions": "./examples/evaluation_suite/tier1/trace_tier1_suite_evidence_churn_duplicate_tool.assertions.json",
       "passed": true,
       "checks": [
         {
@@ -28,8 +28,8 @@
     },
     {
       "trace_id": "trace_tier1_suite_post_compaction_bootstrap",
-      "events": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_post_compaction_bootstrap.events.jsonl",
-      "assertions": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_post_compaction_bootstrap.assertions.json",
+      "events": "./examples/evaluation_suite/tier1/trace_tier1_suite_post_compaction_bootstrap.events.jsonl",
+      "assertions": "./examples/evaluation_suite/tier1/trace_tier1_suite_post_compaction_bootstrap.assertions.json",
       "passed": true,
       "checks": [
         {
@@ -57,8 +57,8 @@
     },
     {
       "trace_id": "trace_tier1_suite_reset_dirty_flush_miss",
-      "events": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_reset_dirty_flush_miss.events.jsonl",
-      "assertions": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_reset_dirty_flush_miss.assertions.json",
+      "events": "./examples/evaluation_suite/tier1/trace_tier1_suite_reset_dirty_flush_miss.events.jsonl",
+      "assertions": "./examples/evaluation_suite/tier1/trace_tier1_suite_reset_dirty_flush_miss.assertions.json",
       "passed": true,
       "checks": [
         {
@@ -78,8 +78,8 @@
     },
     {
       "trace_id": "trace_tier1_suite_silent_recall_visibility",
-      "events": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_silent_recall_visibility.events.jsonl",
-      "assertions": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_silent_recall_visibility.assertions.json",
+      "events": "./examples/evaluation_suite/tier1/trace_tier1_suite_silent_recall_visibility.events.jsonl",
+      "assertions": "./examples/evaluation_suite/tier1/trace_tier1_suite_silent_recall_visibility.assertions.json",
       "passed": true,
       "checks": [
         {
@@ -99,8 +99,8 @@
     },
     {
       "trace_id": "trace_tier1_suite_threshold_jump_race",
-      "events": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_threshold_jump_race.events.jsonl",
-      "assertions": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_threshold_jump_race.assertions.json",
+      "events": "./examples/evaluation_suite/tier1/trace_tier1_suite_threshold_jump_race.events.jsonl",
+      "assertions": "./examples/evaluation_suite/tier1/trace_tier1_suite_threshold_jump_race.assertions.json",
       "passed": true,
       "checks": [
         {
@@ -120,8 +120,8 @@
     },
     {
       "trace_id": "trace_tier1_suite_unsafe_persistence_rejection",
-      "events": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_unsafe_persistence_rejection.events.jsonl",
-      "assertions": "/Users/kane/Programming/MPI/clawvm/replay_py/examples/prelim_suite/tier1/trace_tier1_suite_unsafe_persistence_rejection.assertions.json",
+      "events": "./examples/evaluation_suite/tier1/trace_tier1_suite_unsafe_persistence_rejection.events.jsonl",
+      "assertions": "./examples/evaluation_suite/tier1/trace_tier1_suite_unsafe_persistence_rejection.assertions.json",
       "passed": true,
       "checks": [
         {

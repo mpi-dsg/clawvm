@@ -1,6 +1,6 @@
 # Assumptions and Modeling Choices
 
-This document records explicit assumptions to prevent hidden evaluation bias.
+This document records the assumptions behind the evaluation.
 
 ## 1. Artifact Scope
 

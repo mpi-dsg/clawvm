@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-04-10T23:39:40.088562+00:00",
+  "out_root": "./examples/evaluation_suite",
+  "tier1_report": "./examples/evaluation_suite/tier1/tier1.report.json",
+  "tier2_summary": "./examples/evaluation_suite/tier2/results/tier2.summary.json",
+  "suite_report": "./examples/evaluation_suite/evaluation.report.md",
+  "args": {
+    "budgets": "",
+    "policies": "",
+    "write_run_logs": false
+  }
+}

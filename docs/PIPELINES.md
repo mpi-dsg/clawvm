@@ -8,19 +8,19 @@ This document provides canonical command pipelines for every artifact workflow.
 cd replay_py
 ```
 
-## Pipeline A: One-Command Preliminary Suite
+## Pipeline A: One-Command Evaluation Suite
 
 ```bash
-python3 run_preliminary_suite.py \
-  --out-root ./runs/prelim_suite \
+python3 run_evaluation_suite.py \
+  --out-root ./runs/evaluation_suite \
   --budgets 180,240 \
   --policies retrieval_only,retrieval_only_cached,compaction_hybrid,clawvm,oracle_h3
 ```
 
 Outputs:
 
-- `./runs/prelim_suite/preliminary.report.md`
-- `./runs/prelim_suite/suite.manifest.json`
+- `./runs/evaluation_suite/evaluation.report.md`
+- `./runs/evaluation_suite/suite.manifest.json`
 - full Tier-1/Tier-2 trees
 
 ## Pipeline B: Tier-1 Gate Only
@@ -95,17 +95,17 @@ python3 run_replay.py \
 
 ```bash
 python3 summarize_for_paper.py \
-  --csv ./runs/prelim_suite/tier2/results/tier2.summary.csv \
+  --csv ./runs/evaluation_suite/tier2/results/tier2.summary.csv \
   --target-policy clawvm \
   --baselines compaction_hybrid,retrieval_only,retrieval_only_cached \
-  --out-json ./runs/prelim_suite/tier2/results/paper.summary.json \
-  --out-md ./runs/prelim_suite/tier2/results/paper.summary.md
+  --out-json ./runs/evaluation_suite/tier2/results/paper.summary.json \
+  --out-md ./runs/evaluation_suite/tier2/results/paper.summary.md
 ```
 
 ## Pipeline G: Makefile Shortcuts
 
 ```bash
-make prelim OUT=./runs/prelim_make BUDGETS=180,240 POLICIES=retrieval_only,retrieval_only_cached,compaction_hybrid,clawvm,oracle_h3
+make suite OUT=./runs/suite_make BUDGETS=180,240 POLICIES=retrieval_only,retrieval_only_cached,compaction_hybrid,clawvm,oracle_h3
 make tier1 OUT=./runs/tier1_make
 make tier2 OUT=./runs/tier2_make
 make discover

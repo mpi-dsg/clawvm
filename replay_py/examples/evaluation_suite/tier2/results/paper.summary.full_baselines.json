@@ -1,5 +1,5 @@
 {
-  "source_csv": "replay_py/examples/prelim_suite/tier2/results/tier2.summary.csv",
+  "source_csv": "replay_py/examples/evaluation_suite/tier2/results/tier2.summary.csv",
   "target_policy": "clawvm",
   "baselines": [
     "compaction_hybrid",
