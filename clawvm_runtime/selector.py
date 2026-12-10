@@ -193,46 +193,61 @@ def select_representations(
                 selected[page.page_id] = "pointer"
                 budget_left -= pointer_cost
 
-    # Phase 2: greedy upgrades.
-    if policy.upgrade_mode != "none":
-        upgrades: List[Tuple[float, int, str, str]] = []
+    # Phase 2: frontier-step greedy upgrades.
+    # Evaluate only each page's immediately reachable next representation so
+    # unlocking a tier re-exposes its successor on non-convex token profiles.
+    if policy.upgrade_mode != "none" and budget_left > 0:
+        page_scores: Dict[str, float] = {}
+        frontier: Dict[str, Tuple[float, str, int, int, str]] = {}
 
         for pid, page in pages.items():
+            future_count = 0
+            if policy.upgrade_mode == "oracle" and future_demand_fn is not None:
+                future_count = future_demand_fn(pid, turn_index, policy.horizon)
+            score = _upgrade_score(policy, page, recency.get(pid, 0.0), future_count)
+            page_scores[pid] = score
+
             current = selected.get(pid, "none")
             nxt = next_rep(current)
-            while nxt is not None:
+            if nxt is not None:
                 delta_tokens = page.token_cost(nxt) - page.token_cost(current)
-                if delta_tokens <= 0:
-                    current = nxt
-                    nxt = next_rep(current)
-                    continue
+                if 0 < delta_tokens <= budget_left:
+                    frontier[pid] = (
+                        score / float(delta_tokens),
+                        pid,
+                        REP_INDEX.get(nxt, 0),
+                        delta_tokens,
+                        nxt,
+                    )
 
-                future_count = 0
-                if policy.upgrade_mode == "oracle" and future_demand_fn is not None:
-                    future_count = future_demand_fn(pid, turn_index, policy.horizon)
+        # Pick highest marginal utility/token descending; deterministic
+        # tie-break by (page_id, rep_level) as specified in Appendix A.
+        while frontier:
+            best = max(frontier.values(), key=lambda x: (x[0], x[1], x[2]))
+            _ratio, pid, _rep_idx, delta_tokens, target_rep = best
+            selected[pid] = target_rep
+            budget_left -= delta_tokens
 
-                score = _upgrade_score(policy, page, recency.get(pid, 0.0), future_count)
-                ratio = score / float(delta_tokens)
-                rep_idx = REP_INDEX.get(nxt, 0)
-                upgrades.append((ratio, pid, rep_idx, delta_tokens, nxt))
+            page = pages[pid]
+            nxt = next_rep(target_rep)
+            if nxt is not None:
+                next_delta = page.token_cost(nxt) - page.token_cost(target_rep)
+                if 0 < next_delta <= budget_left:
+                    frontier[pid] = (
+                        page_scores[pid] / float(next_delta),
+                        pid,
+                        REP_INDEX.get(nxt, 0),
+                        next_delta,
+                        nxt,
+                    )
+                else:
+                    del frontier[pid]
+            else:
+                del frontier[pid]
 
-                current = nxt
-                nxt = next_rep(current)
-
-        # Sort by marginal utility/token descending; deterministic tie-break
-        # by (page_id, rep_level) as specified in Appendix A.
-        upgrades.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
-
-        for _ratio, pid, _rep_idx, delta_tokens, target_rep in upgrades:
-            current = selected.get(pid, "none")
-            if REP_INDEX.get(target_rep, 0) <= REP_INDEX.get(current, 0):
-                continue
-            expected_next = next_rep(current)
-            if expected_next != target_rep:
-                continue
-            if delta_tokens <= budget_left:
-                selected[pid] = target_rep
-                budget_left -= delta_tokens
+            unaffordable = [k for k, v in frontier.items() if v[3] > budget_left]
+            for k in unaffordable:
+                del frontier[k]
 
     tokens_used = max(budget, 0) - budget_left
     return SelectionResult(

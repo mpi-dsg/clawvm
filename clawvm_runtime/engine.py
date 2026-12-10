@@ -15,7 +15,7 @@ from .fault_observer import FaultEvent, FaultObserver
 from .page_table import SessionPageTable
 from .selector import CLAWVM_POLICY, Demand, PolicyConfig, SelectionResult, select_representations
 from .trace import DecisionTrace
-from .types import LifecycleBoundary, Page
+from .types import LifecycleBoundary, Page, PinClass
 from .writeback import WritebackJournal
 
 
@@ -56,10 +56,14 @@ class ClawVMEngine:
 
     def register_page(self, page: Page) -> None:
         self.page_table.add_page(page)
+        if page.pin_class == PinClass.HARD:
+            self.writeback_journal.hard_pinned_pages.add(page.page_id)
+        else:
+            self.writeback_journal.hard_pinned_pages.discard(page.page_id)
 
     def register_pages(self, pages: List[Page]) -> None:
         for p in pages:
-            self.page_table.add_page(p)
+            self.register_page(p)
 
     # -- Per-turn processing --
 
@@ -190,10 +194,12 @@ class ClawVMEngine:
                     )
                     for entry in wb_result["committed"]:
                         self.trace.log_writeback(entry)
+                        if entry.page_id:
+                            self.page_table.clear_dirty(entry.page_id, "compaction")
                     for entry in wb_result["rejected"]:
                         self.trace.log_writeback(entry)
-                    self.page_table.clear_all_dirty("compaction")
                     writeback_info["compaction_committed"] = len(wb_result["committed"])
+                    writeback_info["compaction_rejected"] = len(wb_result["rejected"])
                 else:
                     flush_fault = self.fault_observer.check_flush_miss(
                         dirty_page_ids=dirty,
@@ -220,10 +226,12 @@ class ClawVMEngine:
                     )
                     for entry in wb_result["committed"]:
                         self.trace.log_writeback(entry)
+                        if entry.page_id:
+                            self.page_table.clear_dirty(entry.page_id, "reset")
                     for entry in wb_result["rejected"]:
                         self.trace.log_writeback(entry)
-                    self.page_table.clear_all_dirty("reset")
                     writeback_info["reset_committed"] = len(wb_result["committed"])
+                    writeback_info["reset_rejected"] = len(wb_result["rejected"])
                 else:
                     flush_fault = self.fault_observer.check_flush_miss(
                         dirty_page_ids=dirty,

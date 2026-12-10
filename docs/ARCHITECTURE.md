@@ -98,3 +98,12 @@ The replay and simulation core is runtime-agnostic once data is normalized.
 2. Add new Tier-2 scenarios in `generate_tier2_workloads` path.
 3. Add additional benchmark adapters parallel to `mem2act_adapter.py`.
 4. Add stricter schema validation on ingestion before normalization.
+
+## Runtime Invariants
+
+The `clawvm_runtime` package enforces four runtime safety properties:
+
+1. Commit-time writeback re-validation: `WritebackJournal.commit()` re-checks optimistic concurrency versions (`set_with_version`) and hard-pin policy safety against current journal state before committing, preventing stale batch commits after `validate_all_staged()`.
+2. Hard-pin propagation: `ClawVMEngine.register_page()` and `register_pages()` synchronize `PinClass.HARD` page IDs into `writeback_journal.hard_pinned_pages`.
+3. Selective dirty-bit clearing: lifecycle flushes at compaction and reset boundaries clear dirty flags only for pages whose writeback entries committed, leaving rejected pages dirty.
+4. Frontier-step Phase-2 selection: `select_representations()` evaluates only each page's immediately reachable next representation tier at each greedy step, preserving deterministic `(ratio, page_id, rep_level)` tie-breaking while unlocking successor tiers on non-convex token profiles.

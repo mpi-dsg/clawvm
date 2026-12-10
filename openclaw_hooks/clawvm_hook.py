@@ -243,9 +243,10 @@ def handle_pre_compact(data: Dict[str, Any]) -> Dict[str, Any]:
         )
         for entry in wb_result["committed"]:
             engine.trace.log_writeback(entry)
+            if entry.page_id:
+                engine.page_table.clear_dirty(entry.page_id, "compaction")
         for entry in wb_result["rejected"]:
             engine.trace.log_writeback(entry)
-        engine.page_table.clear_all_dirty("compaction")
         engine.trace.log_lifecycle("pre_compaction_flush", engine._turn_index, {
             "committed": len(wb_result["committed"]),
             "rejected": len(wb_result["rejected"]),
@@ -352,7 +353,10 @@ def handle_session_end(data: Dict[str, Any]) -> Dict[str, Any]:
             )
             for entry in wb_result["committed"]:
                 engine.trace.log_writeback(entry)
-            engine.page_table.clear_all_dirty("reset")
+                if entry.page_id:
+                    engine.page_table.clear_dirty(entry.page_id, "reset")
+            for entry in wb_result["rejected"]:
+                engine.trace.log_writeback(entry)
 
     engine.trace.log_lifecycle("session_end", engine._turn_index, {"reason": reason})
     _save_snapshot(engine, project_dir)
