@@ -123,7 +123,7 @@ def _validate_non_destructive(
         key = entry.field_name
         committed_v = committed_versions.get(key, 0)
         staged_v = entry.value.get("_version", 0) if isinstance(entry.value, dict) else 0
-        if committed_v > 0 and staged_v != committed_v:
+        if isinstance(staged_v, bool) or staged_v != committed_v:
             return RejectionReason.DESTRUCTIVE_OP.value
     return None
 
@@ -192,6 +192,13 @@ class WritebackJournal:
         self._entries[entry.entry_id] = entry
         return entry
 
+    def _reject_entry(self, entry: WritebackEntry, reason: str) -> WritebackEntry:
+        entry.status = WritebackStatus.REJECTED
+        entry.reason_code = reason
+        self._reject_count += 1
+        self._rejections_by_reason[reason] = self._rejections_by_reason.get(reason, 0) + 1
+        return entry
+
     # -- Phase 2: validation --
 
     def validate(self, entry_id: str) -> WritebackEntry:
@@ -215,11 +222,7 @@ class WritebackJournal:
 
         for reason in checks:
             if reason is not None:
-                entry.status = WritebackStatus.REJECTED
-                entry.reason_code = reason
-                self._reject_count += 1
-                self._rejections_by_reason[reason] = self._rejections_by_reason.get(reason, 0) + 1
-                return entry
+                return self._reject_entry(entry, reason)
 
         entry.status = WritebackStatus.VALIDATED
         return entry
@@ -240,6 +243,15 @@ class WritebackJournal:
         if entry.status != WritebackStatus.VALIDATED:
             return entry
 
+        # Re-check version and hard-pin invariants at commit time to prevent
+        # validation-to-commit races in batch commits or after pin changes.
+        for reason in (
+            _validate_non_destructive(entry, self._committed_versions),
+            _validate_policy_safety(entry, self.hard_pinned_pages),
+        ):
+            if reason is not None:
+                return self._reject_entry(entry, reason)
+
         entry.status = WritebackStatus.COMMITTED
         self._commit_count += 1
 
@@ -256,7 +268,9 @@ class WritebackJournal:
         committed = []
         for eid, entry in list(self._entries.items()):
             if entry.status == WritebackStatus.VALIDATED:
-                committed.append(self.commit(eid))
+                result = self.commit(eid)
+                if result.status == WritebackStatus.COMMITTED:
+                    committed.append(result)
         return committed
 
     # -- Lifecycle boundary helpers --
@@ -287,7 +301,11 @@ class WritebackJournal:
             )
             result = self.validate(entry.entry_id)
             if result.status == WritebackStatus.VALIDATED:
-                committed.append(self.commit(entry.entry_id))
+                commit_result = self.commit(entry.entry_id)
+                if commit_result.status == WritebackStatus.COMMITTED:
+                    committed.append(commit_result)
+                else:
+                    rejected.append(commit_result)
             else:
                 rejected.append(result)
 
