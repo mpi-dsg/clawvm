@@ -193,46 +193,51 @@ def select_representations(
                 selected[page.page_id] = "pointer"
                 budget_left -= pointer_cost
 
-    # Phase 2: greedy upgrades.
+    # Phase 2: greedy frontier upgrades.
+    # Evaluate only each page's immediate next representation, advancing the
+    # highest marginal utility/token step that fits in budget and then unlocking
+    # that page's subsequent representation. Deterministic tie-break by
+    # (page_id, rep_level) descending as specified in Appendix A.
     if policy.upgrade_mode != "none":
-        upgrades: List[Tuple[float, int, str, str]] = []
-
+        scores: Dict[str, float] = {}
         for pid, page in pages.items():
+            future_count = 0
+            if policy.upgrade_mode == "oracle" and future_demand_fn is not None:
+                future_count = future_demand_fn(pid, turn_index, policy.horizon)
+            scores[pid] = _upgrade_score(policy, page, recency.get(pid, 0.0), future_count)
+
+        def _frontier_step(pid: str) -> Optional[Tuple[float, str, int, int, str]]:
+            page = pages[pid]
             current = selected.get(pid, "none")
             nxt = next_rep(current)
-            while nxt is not None:
-                delta_tokens = page.token_cost(nxt) - page.token_cost(current)
-                if delta_tokens <= 0:
-                    current = nxt
-                    nxt = next_rep(current)
-                    continue
+            if nxt is None:
+                return None
+            delta_tokens = page.token_cost(nxt) - page.token_cost(current)
+            if delta_tokens <= 0 or delta_tokens > budget_left:
+                return None
+            ratio = scores[pid] / float(delta_tokens)
+            rep_idx = REP_INDEX.get(nxt, 0)
+            return (ratio, pid, rep_idx, delta_tokens, nxt)
 
-                future_count = 0
-                if policy.upgrade_mode == "oracle" and future_demand_fn is not None:
-                    future_count = future_demand_fn(pid, turn_index, policy.horizon)
+        frontier: Dict[str, Tuple[float, str, int, int, str]] = {}
+        for pid in pages:
+            step = _frontier_step(pid)
+            if step is not None:
+                frontier[pid] = step
 
-                score = _upgrade_score(policy, page, recency.get(pid, 0.0), future_count)
-                ratio = score / float(delta_tokens)
-                rep_idx = REP_INDEX.get(nxt, 0)
-                upgrades.append((ratio, pid, rep_idx, delta_tokens, nxt))
-
-                current = nxt
-                nxt = next_rep(current)
-
-        # Sort by marginal utility/token descending; deterministic tie-break
-        # by (page_id, rep_level) as specified in Appendix A.
-        upgrades.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
-
-        for _ratio, pid, _rep_idx, delta_tokens, target_rep in upgrades:
-            current = selected.get(pid, "none")
-            if REP_INDEX.get(target_rep, 0) <= REP_INDEX.get(current, 0):
-                continue
-            expected_next = next_rep(current)
-            if expected_next != target_rep:
-                continue
+        while frontier:
+            best = max(frontier.values(), key=lambda x: (x[0], x[1], x[2]))
+            _ratio, pid, _rep_idx, delta_tokens, target_rep = best
             if delta_tokens <= budget_left:
                 selected[pid] = target_rep
                 budget_left -= delta_tokens
+                nxt_step = _frontier_step(pid)
+                if nxt_step is not None:
+                    frontier[pid] = nxt_step
+                else:
+                    del frontier[pid]
+            else:
+                del frontier[pid]
 
     tokens_used = max(budget, 0) - budget_left
     return SelectionResult(
